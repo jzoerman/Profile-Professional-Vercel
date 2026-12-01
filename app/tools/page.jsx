@@ -10,7 +10,7 @@ export default function ToolsPage() {
         <article className="feature-card">
           <div>
             <h2><a href="/tools/randomizer">Randomizer</a></h2>
-            <p>Pick entries at random, draw from a list one at a time, or shuffle the whole list.</p>
+            <p>Pick entries at random, shuffle a list, or pick a number in a range.</p>
           </div>
           <a className="text-link" href="/tools/randomizer" aria-label="Open Randomizer">Open tool</a>
         </article>

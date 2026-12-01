@@ -21,6 +21,8 @@ export default function Randomizer() {
   const [input, setInput] = useState('');
   const [mode, setMode] = useState('pick');
   const [count, setCount] = useState('1');
+  const [minimum, setMinimum] = useState('1');
+  const [maximum, setMaximum] = useState('100');
   const [instant, setInstant] = useState(false);
   const [result, setResult] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -29,6 +31,14 @@ export default function Randomizer() {
   const quantity = Number(count);
   const validCount = Number.isInteger(quantity) && quantity >= 1 && quantity <= entries.length;
   const remaining = result?.remaining.length ?? 0;
+  const isRange = mode === 'range';
+  const lower = Number(minimum);
+  const upper = Number(maximum);
+  const rangeSize = upper - lower + 1;
+  const validRange = minimum !== '' && maximum !== '' &&
+    Number.isSafeInteger(lower) && Number.isSafeInteger(upper) &&
+    Number.isSafeInteger(rangeSize) && rangeSize >= 1;
+  const canDraw = isRange ? validRange : entries.length > 0 && (mode === 'shuffle' || validCount);
 
   useEffect(() => () => clearInterval(timer.current), []);
 
@@ -40,8 +50,9 @@ export default function Randomizer() {
 
   function draw(continuing = false) {
     const pool = continuing ? result.remaining : entries;
-    const amount = continuing ? 1 : mode === 'shuffle' ? pool.length : quantity;
-    const ordered = shuffled(pool);
+    const amount = isRange || continuing ? 1 : mode === 'shuffle' ? pool.length : quantity;
+    const randomNumber = () => lower + Math.floor(Math.random() * rangeSize);
+    const ordered = isRange ? [randomNumber()] : shuffled(pool);
     const previous = continuing ? result.values : [];
     const next = {
       values: [...previous, ...ordered.slice(0, amount)],
@@ -57,7 +68,7 @@ export default function Randomizer() {
     }
 
     let frame = 0;
-    setPreview(pool[0]);
+    setPreview(isRange ? randomNumber() : pool[0]);
     timer.current = setInterval(() => {
       frame++;
       if (frame === 5) {
@@ -65,7 +76,7 @@ export default function Randomizer() {
         setResult(next);
         setPreview(null);
       } else {
-        setPreview(pool[frame % pool.length]);
+        setPreview(isRange ? randomNumber() : pool[frame % pool.length]);
       }
     }, 65);
   }
@@ -74,52 +85,81 @@ export default function Randomizer() {
     <section className="section randomizer-workspace" aria-label="Randomizer workspace">
       <form className="contact-panel contact-form randomizer-form" onSubmit={event => {
         event.preventDefault();
-        if (preview === null && entries.length && (mode === 'shuffle' || validCount)) draw();
+        if (preview === null && canDraw) draw();
       }}>
         <label>
-          <span>Entries</span>
-          <textarea value={input} placeholder={'One entry per line\ne.g. Tacos\nPizza\nCurry'}
-            aria-describedby="entry-count" onChange={event => {
-              clearResult();
-              setInput(event.target.value);
-            }} />
+          <span>Mode</span>
+          <select value={mode} onChange={event => {
+            clearResult();
+            setMode(event.target.value);
+          }}>
+            <option value="pick">Pick at random</option>
+            <option value="shuffle">Shuffle list</option>
+            <option value="range">Pick a number</option>
+          </select>
         </label>
-        <p className="randomizer-note" id="entry-count">
-          {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
-          {new Set(entries).size < entries.length && ' · Identical lines count as separate entries.'}
-        </p>
-        <div className="randomizer-examples">
-          {examples.map(example => (
-            <button type="button" className="randomizer-secondary" key={example.label} onClick={() => {
-              clearResult();
-              setInput(example.entries);
-              setMode('pick');
-              setCount(example.count);
-            }}>{example.label}</button>
-          ))}
-        </div>
-        <div className="form-grid">
-          <label>
-            <span>Mode</span>
-            <select value={mode} onChange={event => {
-              clearResult();
-              setMode(event.target.value);
-            }}>
-              <option value="pick">Pick at random</option>
-              <option value="shuffle">Shuffle list</option>
-            </select>
-          </label>
-          {mode === 'pick' && <label>
+        {isRange ? (
+          <>
+            <div className="form-grid">
+              <label>
+                <span>Minimum (A)</span>
+                <input type="number" step="1" required aria-describedby="range-help" value={minimum} onChange={event => {
+                  clearResult();
+                  setMinimum(event.target.value);
+                }} />
+              </label>
+              <label>
+                <span>Maximum (B)</span>
+                <input type="number" step="1" required aria-describedby="range-help" value={maximum} onChange={event => {
+                  clearResult();
+                  setMaximum(event.target.value);
+                }} />
+              </label>
+            </div>
+            <p className="randomizer-note" id="range-help">
+              Both endpoints are included. Enter whole numbers with the minimum at or below the maximum.
+            </p>
+            {minimum !== '' && maximum !== '' && !validRange && lower <= upper &&
+              <p className="randomizer-note">Enter whole numbers and keep both endpoints and the range size within 9,007,199,254,740,991.</p>}
+          </>
+        ) : (
+          <>
+            <label>
+              <span>Entries</span>
+              <textarea value={input} placeholder={'One entry per line\ne.g. Tacos\nPizza\nCurry'}
+                aria-describedby="entry-count" onChange={event => {
+                  clearResult();
+                  setInput(event.target.value);
+                }} />
+            </label>
+            <p className="randomizer-note" id="entry-count">
+              {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
+              {new Set(entries).size < entries.length && ' · Identical lines count as separate entries.'}
+            </p>
+            <div className="randomizer-examples">
+              {examples.map(example => (
+                <button type="button" className="randomizer-secondary" key={example.label} onClick={() => {
+                  clearResult();
+                  setInput(example.entries);
+                  setMode('pick');
+                  setCount(example.count);
+                }}>{example.label}</button>
+              ))}
+            </div>
+          </>
+        )}
+        {mode === 'pick' && (
+          <label className="randomizer-count">
             <span>How many to pick?</span>
             <input type="number" min="1" max={Math.max(1, entries.length)} step="1" required value={count}
               onChange={event => setCount(event.target.value)} />
-          </label>}
-        </div>
+          </label>
+        )}
         <label className="randomizer-instant">
           <input type="checkbox" checked={instant} onChange={event => setInstant(event.target.checked)} />
           Show results instantly
         </label>
-        <button className="primary-action" disabled={preview !== null || !entries.length || (mode === 'pick' && !validCount)}>
+        <button className="primary-action" disabled={preview !== null || !canDraw}>
           {mode === 'shuffle' ? (result ? 'Shuffle again' : 'Shuffle') : (result ? 'Pick again' : 'Pick')}
         </button>
         {mode === 'pick' && entries.length > 0 && !validCount &&

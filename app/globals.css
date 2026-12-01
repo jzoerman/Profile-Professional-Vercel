@@ -1062,3 +1062,7 @@ blockquote {
     grid-template-columns: 1fr;
   }
 }
+
+.randomizer-form .randomizer-count {
+  max-width: 220px;
+}
