@@ -28,6 +28,20 @@ export default function ToolsPage() {
           </div>
           <a className="text-link" href="/tools/password-generator" aria-label="Open Password Generator">Open tool</a>
         </article>
+        <article className="feature-card">
+          <div>
+            <h2><a href="/tools/timestamp-converter">Timestamp Converter</a></h2>
+            <p>Convert Unix timestamps and ISO 8601 dates to UTC, local time, and other formats.</p>
+          </div>
+          <a className="text-link" href="/tools/timestamp-converter" aria-label="Open Timestamp Converter">Open tool</a>
+        </article>
+        <article className="feature-card">
+          <div>
+            <h2><a href="/tools/json-formatter">JSON Formatter</a></h2>
+            <p>Format, minify, and validate JSON in your browser.</p>
+          </div>
+          <a className="text-link" href="/tools/json-formatter" aria-label="Open JSON Formatter">Open tool</a>
+        </article>
       </section>
     </main>
   );

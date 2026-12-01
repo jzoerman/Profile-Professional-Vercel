@@ -6,7 +6,8 @@ const characterGroups = [
   { id: 'uppercase', label: 'Uppercase letters', characters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
   { id: 'lowercase', label: 'Lowercase letters', characters: 'abcdefghijklmnopqrstuvwxyz' },
   { id: 'digits', label: 'Numbers', characters: '0123456789' },
-  { id: 'symbols', label: 'Symbols', characters: '!@#$%^&*()-_=+[]{};:,.<>?/~' },
+  { id: 'symbols-1', label: 'Symbols 1', characters: '~!@#$%^&*+=', showCharacters: true },
+  { id: 'symbols-2', label: 'Symbols 2', characters: '<>{}[]:;"|\\/', showCharacters: true },
 ];
 
 const ambiguousCharacters = '0O1Il|';
@@ -77,7 +78,8 @@ export default function PasswordGenerator() {
   const [style, setStyle] = useState('random');
   const [wordCount, setWordCount] = useState(5);
   const [length, setLength] = useState(20);
-  const [enabled, setEnabled] = useState(characterGroups.map(group => group.id));
+  const [enabled, setEnabled] = useState(() =>
+    characterGroups.filter(group => group.id !== 'symbols-2').map(group => group.id));
   const [avoidAmbiguous, setAvoidAmbiguous] = useState(true);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
@@ -153,7 +155,7 @@ export default function PasswordGenerator() {
               }} />
             <fieldset>
               <legend>Characters to include</legend>
-              {characterGroups.map(({ id, label }) => (
+              {characterGroups.map(({ id, label, characters, showCharacters }) => (
                 <label className="randomizer-instant" key={id}>
                   <input type="checkbox" checked={enabled.includes(id)} onChange={event => {
                     const checked = event.target.checked;
@@ -161,6 +163,7 @@ export default function PasswordGenerator() {
                     clearResult();
                   }} />
                   {label}
+                  {showCharacters && <code>{characters}</code>}
                 </label>
               ))}
             </fieldset>

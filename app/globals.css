@@ -1119,3 +1119,34 @@ blockquote {
   overflow-wrap: anywhere;
   user-select: all;
 }
+
+.tool-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.tool-error,
+.randomizer-results .tool-error {
+  margin: 0;
+  color: #a12a2a;
+}
+
+.contact-form .json-editor,
+.json-output {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.contact-form .json-editor {
+  min-height: 16rem;
+}
+
+.json-output {
+  max-height: 28rem;
+  margin-top: 0;
+  white-space: pre;
+}
