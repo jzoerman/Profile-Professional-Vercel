@@ -1,15 +1,17 @@
+import { active, getTools, ordered, visibleTools } from '../../../lib/content.mjs';
+import ToolPage, { toolMetadata } from '../_components/tool-page';
 import Randomizer from './randomizer';
 
-export const metadata = { title: 'Randomizer' };
+export function generateMetadata() {
+  return toolMetadata('randomizer');
+}
 
-export default function RandomizerPage() {
+export default async function RandomizerPage() {
+  const tool = visibleTools(await getTools()).find(item => item.id === 'randomizer');
+  const examples = active(tool?.examples) ? ordered(tool.examples.children) : [];
   return (
-    <main className="page-shell tools-page">
-      <header className="section article-header" id="tools">
-        <a className="text-link back-link" href="/tools">All tools</a>
-        <h1>Randomizer</h1>
-      </header>
-      <Randomizer />
-    </main>
+    <ToolPage id="randomizer">
+      <Randomizer examples={examples} />
+    </ToolPage>
   );
 }

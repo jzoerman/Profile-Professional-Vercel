@@ -1,0 +1,81 @@
+{
+  "sortKey": 20,
+  "isActive": true,
+  "id": "tools",
+  "title": "Tools",
+  "listLabel": "Available tools",
+  "backLabel": "All tools",
+  "openLabel": "Open tool",
+  "navigation": {
+    "sortKey": 70,
+    "isActive": true,
+    "label": "Tools"
+  },
+  "children": [
+    {
+      "sortKey": 10,
+      "isActive": true,
+      "id": "randomizer",
+      "title": "Randomizer",
+      "summary": "Pick entries from a list or shuffle the whole list.",
+      "examples": {
+        "sortKey": 10,
+        "isActive": true,
+        "children": [
+          {
+            "sortKey": 10,
+            "isActive": true,
+            "id": "dinner",
+            "label": "What’s for dinner?",
+            "entries": "Tacos\nPizza\nCurry\nNoodles",
+            "count": 1
+          },
+          {
+            "sortKey": 20,
+            "isActive": true,
+            "id": "order",
+            "label": "Who goes first?",
+            "entries": "Alex\nJordan\nMorgan\nSam",
+            "count": 1
+          },
+          {
+            "sortKey": 30,
+            "isActive": true,
+            "id": "ideas",
+            "label": "Pick three ideas",
+            "entries": "Build a prototype\nSketch a layout\nInterview a user\nWrite a guide\nRun a demo",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "sortKey": 20,
+      "isActive": true,
+      "id": "random-number",
+      "title": "Random Number",
+      "summary": "Generate integers, GUIDs, and byte arrays in decimal and hex."
+    },
+    {
+      "sortKey": 30,
+      "isActive": true,
+      "id": "password-generator",
+      "title": "Password Generator",
+      "summary": "Generate a password in your browser with the length and characters you choose."
+    },
+    {
+      "sortKey": 40,
+      "isActive": true,
+      "id": "timestamp-converter",
+      "title": "Timestamp Converter",
+      "summary": "Convert Unix timestamps and ISO 8601 dates to UTC, local time, and other formats."
+    },
+    {
+      "sortKey": 50,
+      "isActive": true,
+      "id": "json-formatter",
+      "title": "JSON Formatter",
+      "summary": "Format, minify, and validate JSON in your browser."
+    }
+  ]
+}

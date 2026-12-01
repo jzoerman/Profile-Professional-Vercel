@@ -15,9 +15,11 @@ Open http://localhost:3000. For production, run `npm run build` then `npm start`
 
 Leaf++ is enabled by default with the original hosted endpoint and project from `leafplus.settings.json`. Copy `.env.example` to `.env.local` to override configuration. Set `LEAFPLUS_ENABLED=false` for local-only development. Other settings are `LEAFPLUS_BASE_URL`, `LEAFPLUS_PROJECT`, and `LEAFPLUS_TIMEOUT_SECONDS` (default 3).
 
-Content requests run on the server without caching, so CMS edits appear on refresh without rebuilding. The app reads `/home`, `/home/{section-id}`, `/shared/sidebar`, and `/articles/{slug}` under `/api/projects/{project}/content`, plus `/collection?prefix=/articles`. No CMS writes are performed.
+Content requests run on the server without caching, so CMS edits appear on refresh without rebuilding. The app reads `/home`, `/home/{section-id}`, `/shared/sidebar`, `/tools`, and `/articles/{slug}` under `/api/projects/{project}/content`, plus `/collection?prefix=/articles`. No CMS writes are performed.
 
 Bundled snapshots live in `content/`. Individual failed section requests fall back independently. Article failures use bundled JSON and HTML, while a successful empty collection stays empty and remote missing/inactive articles return 404. Related article failures preserve a loaded remote body. Active siblings render by ascending `sortKey`; inactive parents hide descendants. Missing legacy `isActive` flags default to true, matching the source application. The root `/home` controls the browser title, with `Senior Software Engineer` as fallback.
+
+The Leaf++ `/tools` document manages the sidebar entry, Tools index, tool titles and summaries, and Randomizer examples. Its bundled copy is `content/Pages/tools.json`. Order and activation apply to the catalog, sidebar link, cards, and examples. Inactive tools return 404 at their existing URLs. Tool routes, controls, privacy notices, and browser-side processing are implemented in the app.
 
 Article HTML is trusted publisher content, as in the original Razor application. Only allow trusted editors to publish it.
 

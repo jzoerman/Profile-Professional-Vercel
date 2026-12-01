@@ -1,15 +1,14 @@
+import ToolPage, { toolMetadata } from '../_components/tool-page';
 import RandomNumber from './random-number';
 
-export const metadata = { title: 'Random Number' };
+export function generateMetadata() {
+  return toolMetadata('random-number');
+}
 
 export default function RandomNumberPage() {
   return (
-    <main className="page-shell tools-page">
-      <header className="section article-header" id="tools">
-        <a className="text-link back-link" href="/tools">All tools</a>
-        <h1>Random Number</h1>
-      </header>
+    <ToolPage id="random-number">
       <RandomNumber />
-    </main>
+    </ToolPage>
   );
 }

@@ -1,16 +1,16 @@
+import ToolPage, { toolMetadata } from '../_components/tool-page';
 import JsonFormatter from './json-formatter';
 
-export const metadata = { title: 'JSON Formatter' };
+export function generateMetadata() {
+  return toolMetadata('json-formatter');
+}
 
 export default function JsonFormatterPage() {
   return (
-    <main className="page-shell tools-page">
-      <header className="section article-header" id="tools">
-        <a className="text-link back-link" href="/tools">All tools</a>
-        <h1>JSON Formatter</h1>
-        <p className="password-privacy">JSON is processed in your browser and never sent to a server.</p>
-      </header>
+    <ToolPage id="json-formatter" notice={
+      <p className="password-privacy">JSON is processed in your browser and never sent to a server.</p>
+    }>
       <JsonFormatter />
-    </main>
+    </ToolPage>
   );
 }

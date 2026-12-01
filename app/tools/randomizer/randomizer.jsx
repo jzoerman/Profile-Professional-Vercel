@@ -2,12 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const examples = [
-  { label: 'What’s for dinner?', entries: 'Tacos\nPizza\nCurry\nNoodles', count: '1' },
-  { label: 'Who goes first?', entries: 'Alex\nJordan\nMorgan\nSam', count: '1' },
-  { label: 'Pick three ideas', entries: 'Build a prototype\nSketch a layout\nInterview a user\nWrite a guide\nRun a demo', count: '3' },
-];
-
 function shuffled(entries) {
   const result = [...entries];
   for (let index = result.length - 1; index > 0; index--) {
@@ -17,7 +11,7 @@ function shuffled(entries) {
   return result;
 }
 
-export default function Randomizer() {
+export default function Randomizer({ examples }) {
   const [input, setInput] = useState('');
   const [mode, setMode] = useState('pick');
   const [count, setCount] = useState('1');
@@ -99,16 +93,16 @@ export default function Randomizer() {
           {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
           {new Set(entries).size < entries.length && ' · Identical lines count as separate entries.'}
         </p>
-        <div className="randomizer-examples">
+        {examples.length > 0 && <div className="randomizer-examples">
           {examples.map(example => (
-            <button type="button" className="randomizer-secondary" key={example.label} onClick={() => {
+            <button type="button" className="randomizer-secondary" key={example.id} onClick={() => {
               clearResult();
               setInput(example.entries);
               setMode('pick');
-              setCount(example.count);
+              setCount(String(example.count));
             }}>{example.label}</button>
           ))}
-        </div>
+        </div>}
         {mode === 'pick' && (
           <label className="randomizer-count">
             <span>How many to pick?</span>

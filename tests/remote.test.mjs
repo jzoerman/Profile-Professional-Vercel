@@ -1,7 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 process.env.LEAFPLUS_ENABLED='true';
-const {articles,articleBySlug,document,leafStatus}=await import('../lib/content.mjs');
+const {articles,articleBySlug,document,getTools,leafStatus,visibleTools}=await import('../lib/content.mjs');
+const toolsFixture=JSON.parse(await readFile(new URL('../content/Pages/tools.json', import.meta.url), 'utf8'));
 test('CMS empty collections and missing/inactive articles remain authoritative',async()=>{
  globalThis.fetch=async url=>Response.json(String(url).includes('collection')?[]:{isActive:false});
  assert.deepEqual(await articles(),[]);
@@ -26,6 +28,7 @@ test('page status reflects remote content and independent fallback',async()=>{
   const resource=String(url);
   if(resource.includes('collection')) return Response.json([]);
   if(resource.endsWith('shared/sidebar')) return Response.json({id:'sidebar',brand:{},navigation:{children:[]}});
+  if(resource.endsWith('content/tools')) return Response.json(toolsFixture);
   const id=resource.split('/').pop();
   return Response.json({id,children:[],...(id==='blog-preview'?{viewAllLink:{}}:{})});
  };
@@ -47,4 +50,18 @@ test('page status reflects remote content and independent fallback',async()=>{
  process.env.LEAFPLUS_ENABLED='false';
  assert.equal(await leafStatus('home'),'static-fallback');
  process.env.LEAFPLUS_ENABLED='true';
+});
+
+test('Tools respects remote order and activation and falls back from malformed content',async()=>{
+ const catalog=structuredClone(toolsFixture);
+ catalog.children.find(tool=>tool.id==='randomizer').isActive=false;
+ catalog.children.find(tool=>tool.id==='json-formatter').sortKey=0;
+ globalThis.fetch=async()=>Response.json(catalog);
+ assert.deepEqual(visibleTools(await getTools()).map(tool=>tool.id),
+  ['json-formatter','random-number','password-generator','timestamp-converter']);
+ catalog.isActive=false;
+ assert.deepEqual(visibleTools(await getTools()),[]);
+ catalog.isActive=true;
+ catalog.children[0].examples.children[0].count=999;
+ assert.deepEqual(await getTools(),toolsFixture);
 });
