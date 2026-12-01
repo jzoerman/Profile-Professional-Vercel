@@ -1075,3 +1075,36 @@ blockquote {
   border-radius: 4px;
   user-select: all;
 }
+
+.tools-list {
+  display: grid;
+  gap: 16px;
+}
+
+.password-privacy {
+  margin: 0;
+  color: var(--muted);
+}
+
+.password-form input[type="range"] {
+  min-height: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--teal-dark);
+}
+
+.password-length-value {
+  margin-left: 8px;
+  color: #08725f;
+}
+
+.password-value {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: #eaf9f6;
+  border-radius: 4px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
