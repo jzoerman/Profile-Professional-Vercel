@@ -10,9 +10,16 @@ export default function ToolsPage() {
         <article className="feature-card">
           <div>
             <h2><a href="/tools/randomizer">Randomizer</a></h2>
-            <p>Pick entries, shuffle a list, pick a number in a range, or generate a GUID.</p>
+            <p>Pick entries from a list or shuffle the whole list.</p>
           </div>
           <a className="text-link" href="/tools/randomizer" aria-label="Open Randomizer">Open tool</a>
+        </article>
+        <article className="feature-card">
+          <div>
+            <h2><a href="/tools/random-number">Random Number</a></h2>
+            <p>Generate integers, GUIDs, and byte arrays in decimal and hex.</p>
+          </div>
+          <a className="text-link" href="/tools/random-number" aria-label="Open Random Number">Open tool</a>
         </article>
         <article className="feature-card">
           <div>
