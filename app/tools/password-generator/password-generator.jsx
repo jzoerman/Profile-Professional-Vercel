@@ -13,13 +13,12 @@ const ambiguousCharacters = '0O1Il|';
 const minLength = 8;
 const maxLength = 128;
 
-function generatePassword(length, groups) {
-  const alphabet = groups.join('');
-  const limit = 256 - (256 % alphabet.length);
+function createCharacterPicker() {
   const bytes = new Uint8Array(128);
   let cursor = bytes.length;
 
-  function nextCharacter() {
+  return function pickCharacter(alphabet) {
+    const limit = 256 - (256 % alphabet.length);
     while (true) {
       if (cursor === bytes.length) {
         globalThis.crypto.getRandomValues(bytes);
@@ -28,13 +27,29 @@ function generatePassword(length, groups) {
       const value = bytes[cursor++];
       if (value < limit) return alphabet[value % alphabet.length];
     }
-  }
+  };
+}
+
+function generatePassword(length, groups) {
+  const alphabet = groups.join('');
+  const pickCharacter = createCharacterPicker();
 
   // Reject whole candidates so passwords are uniform among strings that meet the options.
   while (true) {
-    const password = Array.from({ length }, nextCharacter).join('');
+    const password = Array.from({ length }, () => pickCharacter(alphabet)).join('');
     if (groups.every(group => [...password].some(character => group.includes(character)))) return password;
   }
+}
+
+function generateWordLikePassword(wordCount) {
+  const consonants = 'bcdfghjklmnprstvwz';
+  const vowels = 'aeiou';
+  const pickCharacter = createCharacterPicker();
+
+  return Array.from({ length: wordCount }, () =>
+    Array.from({ length: 6 }, (_, index) =>
+      pickCharacter(index % 2 === 0 ? consonants : vowels)).join('')
+  ).join('-');
 }
 
 function PasswordResult({ password }) {
@@ -59,11 +74,16 @@ function PasswordResult({ password }) {
 }
 
 export default function PasswordGenerator() {
+  const [style, setStyle] = useState('random');
+  const [wordCount, setWordCount] = useState(5);
   const [length, setLength] = useState(20);
   const [enabled, setEnabled] = useState(characterGroups.map(group => group.id));
   const [avoidAmbiguous, setAvoidAmbiguous] = useState(true);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+
+  const wordLike = style === 'word-like';
+  const canGenerate = wordLike || enabled.length > 0;
 
   function clearResult() {
     setResult(null);
@@ -72,7 +92,7 @@ export default function PasswordGenerator() {
 
   function generate(event) {
     event.preventDefault();
-    if (!enabled.length) return;
+    if (!canGenerate) return;
 
     const groups = characterGroups
       .filter(group => enabled.includes(group.id))
@@ -81,7 +101,7 @@ export default function PasswordGenerator() {
         : characters);
 
     try {
-      const password = generatePassword(length, groups);
+      const password = wordLike ? generateWordLikePassword(wordCount) : generatePassword(length, groups);
       setResult({ password, revision: (result?.revision ?? 0) + 1 });
       setError('');
     } catch {
@@ -94,36 +114,67 @@ export default function PasswordGenerator() {
     <section className="section randomizer-workspace" aria-label="Password generator">
       <form className="contact-panel contact-form randomizer-form password-form"
         aria-describedby="password-privacy" onSubmit={generate}>
-        <label htmlFor="password-length">
-          <span>Password length <strong className="password-length-value">{length}</strong></span>
-        </label>
-        <input id="password-length" type="range" min={minLength} max={maxLength} value={length}
-          onChange={event => {
-            setLength(Number(event.target.value));
+        <label>
+          <span>Password style</span>
+          <select value={style} onChange={event => {
+            setStyle(event.target.value);
             clearResult();
-          }} />
-        <fieldset>
-          <legend>Characters to include</legend>
-          {characterGroups.map(({ id, label }) => (
-            <label className="randomizer-instant" key={id}>
-              <input type="checkbox" checked={enabled.includes(id)} onChange={event => {
-                const checked = event.target.checked;
-                setEnabled(current => checked ? [...current, id] : current.filter(group => group !== id));
+          }}>
+            <option value="random">Random characters</option>
+            <option value="word-like">Word-like</option>
+          </select>
+        </label>
+        {wordLike ? (
+          <>
+            <label>
+              <span>Word count</span>
+              <select value={wordCount} aria-describedby="word-like-help" onChange={event => {
+                setWordCount(Number(event.target.value));
+                clearResult();
+              }}>
+                {Array.from({ length: 7 }, (_, index) => index + 1).map(count => (
+                  <option value={count} key={count}>{count}</option>
+                ))}
+              </select>
+            </label>
+            <p className="randomizer-note" id="word-like-help">
+              Six lowercase letters per segment, with dashes between segments.
+            </p>
+          </>
+        ) : (
+          <>
+            <label htmlFor="password-length">
+              <span>Password length <strong className="password-length-value">{length}</strong></span>
+            </label>
+            <input id="password-length" type="range" min={minLength} max={maxLength} value={length}
+              onChange={event => {
+                setLength(Number(event.target.value));
                 clearResult();
               }} />
-              {label}
+            <fieldset>
+              <legend>Characters to include</legend>
+              {characterGroups.map(({ id, label }) => (
+                <label className="randomizer-instant" key={id}>
+                  <input type="checkbox" checked={enabled.includes(id)} onChange={event => {
+                    const checked = event.target.checked;
+                    setEnabled(current => checked ? [...current, id] : current.filter(group => group !== id));
+                    clearResult();
+                  }} />
+                  {label}
+                </label>
+              ))}
+            </fieldset>
+            <label className="randomizer-instant">
+              <input type="checkbox" checked={avoidAmbiguous} onChange={event => {
+                setAvoidAmbiguous(event.target.checked);
+                clearResult();
+              }} />
+              Exclude look-alike characters
             </label>
-          ))}
-        </fieldset>
-        <label className="randomizer-instant">
-          <input type="checkbox" checked={avoidAmbiguous} onChange={event => {
-            setAvoidAmbiguous(event.target.checked);
-            clearResult();
-          }} />
-          Exclude look-alike characters
-        </label>
-        {!enabled.length && <p className="randomizer-note">Select at least one character type.</p>}
-        <button className="primary-action" type="submit" disabled={!enabled.length}>
+            {!enabled.length && <p className="randomizer-note">Select at least one character type.</p>}
+          </>
+        )}
+        <button className="primary-action" type="submit" disabled={!canGenerate}>
           {result ? 'Generate again' : 'Generate password'}
         </button>
         {error && <p role="alert">{error}</p>}
