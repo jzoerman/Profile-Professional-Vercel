@@ -948,3 +948,117 @@ blockquote {
     min-height: auto;
   }
 }
+
+.randomizer-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  background: var(--canvas);
+}
+
+.randomizer-form {
+  margin-top: 0;
+  gap: 16px;
+}
+
+.randomizer-form .randomizer-instant {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.randomizer-form .randomizer-instant input {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  accent-color: var(--teal-dark);
+}
+
+.randomizer-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.randomizer-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.randomizer-secondary {
+  padding: 7px 12px;
+  color: var(--ink);
+  background: #f0f6f8;
+  border: 1px solid #cfdbe5;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.randomizer-secondary:hover:not(:disabled) {
+  border-color: var(--teal-dark);
+  background: #eaf9f6;
+}
+
+.randomizer-workspace button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.randomizer-results {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.randomizer-results > div {
+  width: 100%;
+}
+
+.randomizer-results .randomizer-preview {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.randomizer-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-left: 2rem;
+}
+
+.randomizer-list li {
+  padding: 8px 12px;
+  background: #eaf9f6;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.randomizer-list li::marker {
+  color: #08725f;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .randomizer-reveal {
+    animation: randomizer-appear 180ms ease-out var(--reveal-delay) both;
+  }
+
+  @keyframes randomizer-appear {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (max-width: 790px) {
+  .randomizer-workspace {
+    grid-template-columns: 1fr;
+  }
+}
