@@ -17,6 +17,27 @@ function shuffled(entries) {
   return result;
 }
 
+function GuidResult({ value }) {
+  const [copyStatus, setCopyStatus] = useState('');
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopyStatus('GUID copied.');
+    } catch {
+      setCopyStatus('Copy failed. Select the GUID to copy it manually.');
+    }
+  }
+
+  return (
+    <>
+      <code className="randomizer-guid">{value}</code>
+      <button type="button" className="randomizer-secondary" onClick={copy}>Copy GUID</button>
+      <p role="status">{copyStatus}</p>
+    </>
+  );
+}
+
 export default function Randomizer() {
   const [input, setInput] = useState('');
   const [mode, setMode] = useState('pick');
@@ -26,19 +47,21 @@ export default function Randomizer() {
   const [instant, setInstant] = useState(false);
   const [result, setResult] = useState(null);
   const [preview, setPreview] = useState(null);
+  const [guidError, setGuidError] = useState('');
   const timer = useRef(null);
   const entries = input.split(/\r\n?|\n/).map(value => value.trim()).filter(Boolean);
   const quantity = Number(count);
   const validCount = Number.isInteger(quantity) && quantity >= 1 && quantity <= entries.length;
   const remaining = result?.remaining.length ?? 0;
   const isRange = mode === 'range';
+  const isGuid = mode === 'guid';
   const lower = Number(minimum);
   const upper = Number(maximum);
   const rangeSize = upper - lower + 1;
   const validRange = minimum !== '' && maximum !== '' &&
     Number.isSafeInteger(lower) && Number.isSafeInteger(upper) &&
     Number.isSafeInteger(rangeSize) && rangeSize >= 1;
-  const canDraw = isRange ? validRange : entries.length > 0 && (mode === 'shuffle' || validCount);
+  const canDraw = isGuid || (isRange ? validRange : entries.length > 0 && (mode === 'shuffle' || validCount));
 
   useEffect(() => () => clearInterval(timer.current), []);
 
@@ -46,9 +69,19 @@ export default function Randomizer() {
     clearInterval(timer.current);
     setPreview(null);
     setResult(null);
+    setGuidError('');
   }
 
   function draw(continuing = false) {
+    if (isGuid) {
+      if (!globalThis.crypto?.randomUUID) {
+        setGuidError('GUID generation requires HTTPS or localhost.');
+        return;
+      }
+      setResult({ values: [globalThis.crypto.randomUUID()], remaining: [] });
+      return;
+    }
+
     const pool = continuing ? result.remaining : entries;
     const amount = isRange || continuing ? 1 : mode === 'shuffle' ? pool.length : quantity;
     const randomNumber = () => lower + Math.floor(Math.random() * rangeSize);
@@ -96,6 +129,7 @@ export default function Randomizer() {
             <option value="pick">Pick at random</option>
             <option value="shuffle">Shuffle list</option>
             <option value="range">Pick a number</option>
+            <option value="guid">Generate a GUID</option>
           </select>
         </label>
         {isRange ? (
@@ -122,7 +156,7 @@ export default function Randomizer() {
             {minimum !== '' && maximum !== '' && !validRange && lower <= upper &&
               <p className="randomizer-note">Enter whole numbers and keep both endpoints and the range size within 9,007,199,254,740,991.</p>}
           </>
-        ) : (
+        ) : !isGuid && (
           <>
             <label>
               <span>Entries</span>
@@ -155,13 +189,16 @@ export default function Randomizer() {
               onChange={event => setCount(event.target.value)} />
           </label>
         )}
-        <label className="randomizer-instant">
-          <input type="checkbox" checked={instant} onChange={event => setInstant(event.target.checked)} />
-          Show results instantly
-        </label>
+        {!isGuid && (
+          <label className="randomizer-instant">
+            <input type="checkbox" checked={instant} onChange={event => setInstant(event.target.checked)} />
+            Show results instantly
+          </label>
+        )}
         <button className="primary-action" disabled={preview !== null || !canDraw}>
-          {mode === 'shuffle' ? (result ? 'Shuffle again' : 'Shuffle') : (result ? 'Pick again' : 'Pick')}
+          {isGuid ? 'Generate GUID' : mode === 'shuffle' ? (result ? 'Shuffle again' : 'Shuffle') : (result ? 'Pick again' : 'Pick')}
         </button>
+        {guidError && <p className="randomizer-note" role="alert">{guidError}</p>}
         {mode === 'pick' && entries.length > 0 && !validCount &&
           <p className="randomizer-note">Enter a whole number from 1 to {entries.length}.</p>}
       </form>
@@ -170,7 +207,8 @@ export default function Randomizer() {
         {preview !== null && <p className="randomizer-preview" aria-hidden="true">{preview}</p>}
         <div aria-live="polite" aria-atomic="true" aria-busy={preview !== null}>
           {!result && preview === null && <p>Your results will appear here.</p>}
-          {result && preview === null && (
+          {result && isGuid && <GuidResult key={result.values[0]} value={result.values[0]} />}
+          {result && !isGuid && preview === null && (
             <ol className="randomizer-list" key={result.revision}>
               {result.values.map((value, index) => (
                 <li key={index}
