@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { active, ordered } from '../lib/order.mjs';
 process.env.LEAFPLUS_ENABLED='false';
-const {homeSections,articleBySlug,articles,document} = await import('../lib/content.mjs');
+const {homeSections,articleBySlug,articles,document,getTools,visibleTools} = await import('../lib/content.mjs');
 test('activation, legacy compatibility, and stable numeric ordering',()=>{
  assert.equal(active({isActive:false}),false);
  assert.equal(active({}),true);
@@ -25,4 +25,15 @@ test('article bodies, inactive and missing articles, and unsafe slugs',async()=>
  assert.equal(await articleBySlug('missing'),null);
  assert.equal(await articleBySlug('../home'),null);
  assert.equal((await articles()).length,3);
+});
+
+test('bundled Tools includes the Git reference in configured order', async () => {
+  const catalog = await getTools();
+  const tools = visibleTools(catalog);
+  const git = tools.filter(tool => tool.id === 'git-cheat-sheet');
+  assert.equal(git.length, 1);
+  assert.equal(git[0].title, 'Git Cheat Sheet');
+  const keys = tools.map(tool => tool.sortKey);
+  assert.deepEqual(keys, [...keys].sort((a, b) => a - b));
+  assert.deepEqual(visibleTools({ ...catalog, isActive: false }), []);
 });

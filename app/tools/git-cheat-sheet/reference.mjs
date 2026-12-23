@@ -1,0 +1,1052 @@
+// Command reference and guides from Git-Cheat-Sheet.html.
+export const topics = [
+  {
+    id: 'daily', name: 'Everyday essentials', icon: 'bolt', color: 'orange',
+    items: [
+      {
+        id: "status", cmd: "git status",
+        brief: "See staged, unstaged, and untracked files.",
+        detail: "Check the current branch and any merge or rebase in progress. Start here before changing anything.",
+        keywords: "inspect working tree changes",
+      },
+      {
+        id: "diff", cmd: "git diff",
+        brief: "Review unstaged changes in tracked files.",
+        detail: "Compares the working tree with the staging area. New, untracked files stay out of this diff.",
+        keywords: "patch compare",
+      },
+      {
+        id: "staged", cmd: "git diff --staged",
+        brief: "Review what will go into the next commit.",
+        detail: "Compares the index with HEAD. In a new repository it shows the initial staged files. The flag --cached means the same thing.",
+        keywords: "compare cached index",
+      },
+      {
+        id: "add", cmd: "git add <file>",
+        brief: "Stage a file for the next commit.",
+        detail: "Git stages the file as it looks right now. If you edit it again, stage the new edits too. Use -- before paths that start with a dash.",
+        keywords: "index track",
+      },
+      {
+        id: "commit", cmd: "git commit -m \"<message>\"",
+        brief: "Commit the staged changes with a message.",
+        detail: "Records a local snapshot. Review git diff --staged first. A commit stays local until you push it.",
+        keywords: "save snapshot",
+      },
+      {
+        id: "pull", cmd: "git pull --ff-only",
+        brief: "Update only if Git can fast-forward.",
+        detail: "Fetches the upstream branch and advances yours if possible. If both have new commits, Git stops so you can choose a merge or rebase.",
+        keywords: "sync update download",
+      },
+      {
+        id: "push", cmd: "git push",
+        brief: "Publish commits to the configured remote.",
+        detail: "Check git branch -vv for tracking and git push --dry-run for the actual destination. For a new branch, use git push -u origin HEAD.",
+        keywords: "upload share sync",
+      },
+      {
+        id: "log", cmd: "git log --oneline -10",
+        brief: "Show the 10 most recent commits.",
+        detail: "Each line shows an abbreviated commit ID and subject. Press q to exit the pager. Remove -10 to see the full reachable history.",
+        keywords: "recent history list",
+      },
+    ],
+  },
+  {
+    id: 'setup', name: 'Setup & cloning', icon: 'sliders', color: 'blue',
+    items: [
+      {
+        id: "version", cmd: "git --version",
+        brief: "Check the installed Git version.",
+        detail: "This sheet uses modern Git. The switch and restore commands arrived in Git 2.23, and git init -b needs 2.28 or later.",
+        keywords: "install",
+      },
+      {
+        id: "init", cmd: "git init -b main",
+        brief: "Start a repository with main as the first branch.",
+        detail: "Run in the project folder. Add a .gitignore before staging files, especially for build output, local settings and secrets.",
+        keywords: "initialize create new repo",
+      },
+      {
+        id: "clone", cmd: "git clone <url>",
+        brief: "Copy a remote repository into a new folder.",
+        detail: "Creates a working directory, usually names the remote origin, and checks out the default branch. Use the clone URL from your Git host.",
+        keywords: "checkout download github",
+      },
+      {
+        id: "name", cmd: "git config --global user.name \"<name>\"",
+        brief: "Set your default commit author name.",
+        detail: "Omit --global inside a repository to override this setting for just that project. Author details appear in commit history.",
+        keywords: "identity username",
+      },
+      {
+        id: "email", cmd: "git config --global user.email \"<email>\"",
+        brief: "Set your default commit email address.",
+        detail: "Use an address you are comfortable publishing. This setting identifies commits and does not sign you in to your Git host.",
+        keywords: "identity author",
+      },
+      {
+        id: "default", cmd: "git config --global init.defaultBranch main",
+        brief: "Use main for future repositories.",
+        detail: "Only affects new repositories created with git init. Existing branches keep their names.",
+        keywords: "default branch",
+      },
+      {
+        id: "config", cmd: "git config --list --show-origin",
+        brief: "See settings and where they came from.",
+        detail: "Look for local values that override global defaults. Review the output for private URLs or credentials before sharing it.",
+        keywords: "configuration",
+      },
+      {
+        id: "help", cmd: "git help <command>",
+        brief: "Open the manual for a Git command.",
+        detail: "Use the subcommand name alone, such as rebase. If local manuals are missing, try git rebase -h for a shorter summary.",
+        keywords: "manual documentation flags",
+      },
+    ],
+  },
+  {
+    id: 'files', name: 'Staging & files', icon: 'file', color: 'green',
+    items: [
+      {
+        id: "short", cmd: "git status -sb",
+        brief: "Show a short branch and file summary.",
+        detail: "In the two status columns, the left side shows staged changes and the right side shows working tree changes. Two question marks indicate an untracked file.",
+        keywords: "porcelain compact",
+      },
+      {
+        id: "all", cmd: "git add -A",
+        brief: "Stage all changes across the repository.",
+        detail: "Includes new files, modifications and removals. Review git status first to catch private files. Ignored untracked files stay out.",
+        keywords: "everything",
+      },
+      {
+        id: "dot", cmd: "git add .",
+        brief: "Stage changes under the current folder.",
+        detail: "Includes deletions within this path. Run from the repository root to include the whole working tree.",
+        keywords: "directory",
+      },
+      {
+        id: "patch", cmd: "git add -p",
+        brief: "Choose individual changes to stage.",
+        detail: "At each hunk, use y to stage, n to skip, s to split when possible, and q to finish. Review your choices with git diff --staged.",
+        keywords: "partial interactive patch hunk",
+      },
+      {
+        id: "move", cmd: "git mv <old> <new>",
+        brief: "Rename or move a tracked file.",
+        detail: "Git updates the working tree and index together. Review the staged rename before you commit.",
+        keywords: "move rename",
+      },
+      {
+        id: "untrack", cmd: "git rm --cached -- <file>",
+        brief: "Stop tracking a file but keep your local copy.",
+        detail: "Add the path to .gitignore and commit both changes. This leaves earlier copies in history. Other checkouts can lose the file when they take the commit.",
+        keywords: "ignore remove index",
+      },
+      {
+        id: "ignore", cmd: "git check-ignore -v -- <file>",
+        brief: "Find the ignore rule that matches a path.",
+        detail: "Shows the source file, line and pattern. For an already tracked file, add --no-index to check rules anyway.",
+        keywords: ".gitignore ignored",
+      },
+      {
+        id: "tracked", cmd: "git ls-files",
+        brief: "List paths in the index.",
+        detail: "Run from the repository root to list all tracked paths. Add -- followed by a folder to narrow the output.",
+        keywords: "track list",
+      },
+      {
+        id: "rm", cmd: "git rm -- <file>",
+        brief: "Delete a tracked file and stage its removal.",
+        detail: "Use git rm -n -- followed by the path for a dry run. If you want to keep the file locally, use --cached instead.",
+        keywords: "remove delete",
+        warn: "Deletes the file",
+      },
+    ],
+  },
+  {
+    id: 'branches', name: 'Branches', icon: 'branch', color: 'violet',
+    items: [
+      {
+        id: "branches", cmd: "git branch -vv",
+        brief: "List local branches and their upstreams.",
+        detail: "The asterisk marks the current branch. Ahead and behind counts use local tracking information, so fetch first for a fresh view.",
+        keywords: "list tracking",
+      },
+      {
+        id: "remoteBranches", cmd: "git branch -a",
+        brief: "List local and remote-tracking branches.",
+        detail: "Remote-tracking names are local records of the last fetch. Use git fetch --prune to refresh them.",
+        keywords: "list all branches",
+      },
+      {
+        id: "current", cmd: "git branch --show-current",
+        brief: "Print the current branch name.",
+        detail: "An empty result usually means detached HEAD. Create a branch before leaving if you want to keep new commits.",
+        keywords: "detached head",
+      },
+      {
+        id: "new", cmd: "git switch -c <branch>",
+        brief: "Create a branch and switch to it.",
+        detail: "Starts at the current commit. Append a starting point such as origin/main to branch from there. The older spelling is git checkout -b.",
+        keywords: "checkout create new branch",
+      },
+      {
+        id: "switch", cmd: "git switch <branch>",
+        brief: "Switch to an existing branch.",
+        detail: "Git generally keeps compatible local edits and stops if switching would overwrite them. The older spelling is git checkout followed by the branch.",
+        keywords: "checkout change",
+      },
+      {
+        id: "back", cmd: "git switch -",
+        brief: "Return to the previous checkout.",
+        detail: "Handy when alternating between a feature branch and main. A previous detached checkout can put you back in detached HEAD.",
+        keywords: "previous last branch",
+      },
+      {
+        id: "track", cmd: "git switch --track origin/<branch>",
+        brief: "Create a local branch from a remote branch.",
+        detail: "Fetch first. Git derives a local name from the remote branch and sets that remote branch as its upstream.",
+        keywords: "checkout upstream",
+      },
+      {
+        id: "rename", cmd: "git branch -m <branch>",
+        brief: "Rename the current local branch.",
+        detail: "Renaming locally leaves the remote name unchanged. Publish the new name and update its upstream before retiring the old remote name.",
+        keywords: "move",
+      },
+      {
+        id: "delete", cmd: "git branch -d <branch>",
+        brief: "Delete a local branch after a merge check.",
+        detail: "Switch away first. Git checks that the branch is merged into its upstream, or into HEAD if it has no upstream. Confirm the intended target contains your work.",
+        keywords: "remove cleanup",
+        warn: "Deletes a local branch",
+      },
+    ],
+  },
+  {
+    id: 'remote', name: 'Remotes & sync', icon: 'cloud', color: 'blue',
+    items: [
+      {
+        id: "remotes", cmd: "git remote -v",
+        brief: "List remote names and their URLs.",
+        detail: "Check both fetch and push destinations. A fork often uses origin for your copy and upstream for the original repository.",
+        keywords: "github url list",
+      },
+      {
+        id: "remoteAdd", cmd: "git remote add origin <url>",
+        brief: "Connect a local repository to a remote.",
+        detail: "Adds a remote named origin. Use git remote set-url if origin already exists. No files transfer until you fetch or push.",
+        keywords: "github setup",
+      },
+      {
+        id: "remoteSet", cmd: "git remote set-url origin <url>",
+        brief: "Change the URL for origin.",
+        detail: "Verify the destination with git remote -v afterwards. A separately configured push URL can still point somewhere else.",
+        keywords: "github change",
+      },
+      {
+        id: "fetch", cmd: "git fetch --prune",
+        brief: "Refresh remote refs and prune stale ones.",
+        detail: "With a typical origin setup, this removes obsolete remote-tracking branches without changing your current files or local branches. Custom refspecs can also prune tags.",
+        keywords: "sync download prune",
+      },
+      {
+        id: "pullRebase", cmd: "git pull --rebase",
+        brief: "Fetch and replay local commits on top.",
+        detail: "Start clean. Only rebase commits you can safely rewrite. If the rebase stops, resolve conflicts and stage them, then run git rebase --continue or --abort.",
+        keywords: "sync linear history",
+        warn: "Can rewrite local commits",
+      },
+      {
+        id: "upstream", cmd: "git push -u origin HEAD",
+        brief: "Publish this branch and set its upstream.",
+        detail: "Run on a named branch. This creates or updates a branch of the same name on origin, then sets tracking for later pulls and pushes.",
+        keywords: "first push track new branch",
+      },
+      {
+        id: "drypush", cmd: "git push --dry-run",
+        brief: "Preview a push without updating remote refs.",
+        detail: "Checks what Git would push. A successful preview does not guarantee that remote hooks will accept the real push.",
+        keywords: "test preview",
+      },
+      {
+        id: "ahead", cmd: "git log --oneline \"@{u}..HEAD\"",
+        brief: "List local commits missing upstream.",
+        detail: "The shorthand @{u} refers to your upstream. Fetch first. Reverse the range to HEAD..@{u} to see incoming commits.",
+        keywords: "unpushed outgoing sync",
+      },
+      {
+        id: "removeRemote", cmd: "git push origin --delete <branch>",
+        brief: "Delete a branch on the remote.",
+        detail: "This affects collaborators. Confirm the branch has been merged and the team no longer needs it. Your local branch is separate.",
+        keywords: "remove remote branch",
+        warn: "Deletes a remote branch",
+      },
+      {
+        id: "lease", cmd: "git push --force-with-lease origin <branch>",
+        brief: "Update a remote branch after rewriting it.",
+        detail: "Use only on your own coordinated branch. Compare the remote tip first. A background fetch can weaken this lease. An explicit --force-with-lease=refs/heads/BRANCH:EXPECTED_ID pins the exact tip.",
+        keywords: "overwrite force push",
+        warn: "Can replace remote history",
+      },
+    ],
+  },
+  {
+    id: 'history', name: 'History & diffs', icon: 'history', color: 'violet',
+    items: [
+      {
+        id: "graph", cmd: "git log --graph --oneline --decorate --all",
+        brief: "Draw the commit graph across branches.",
+        detail: "Follow merge lines and see which refs point to each commit. Press q to leave the pager.",
+        keywords: "tree visual diagram",
+      },
+      {
+        id: "show", cmd: "git show <commit>",
+        brief: "Inspect a commit and its patch.",
+        detail: "Use a commit ID, tag or revision such as HEAD~1. Add --stat for a per-file summary.",
+        keywords: "inspect hash sha changes",
+      },
+      {
+        id: "compare", cmd: "git diff <base>...HEAD",
+        brief: "See changes on this branch since it split off.",
+        detail: "Three dots in git diff compare the common ancestor of the two tips with the second tip. Useful for reviewing a pull request after fetching.",
+        keywords: "merge base PR compare",
+      },
+      {
+        id: "range", cmd: "git diff <from> <to>",
+        brief: "Compare the trees at two revisions.",
+        detail: "Shows the patch from the first snapshot to the second. Append -- and a path to focus on one file.",
+        keywords: "compare patch commits",
+      },
+      {
+        id: "check", cmd: "git diff --check",
+        brief: "Check edits for whitespace errors and conflict markers.",
+        detail: "Checks unstaged changes. Add --staged to check the next commit. Git exits with a nonzero status when it finds a problem.",
+        keywords: "lint whitespace",
+      },
+      {
+        id: "stat", cmd: "git diff --stat HEAD",
+        brief: "Summarize tracked changes by file.",
+        detail: "Compares HEAD with your working tree, including staged and unstaged edits. Untracked files are excluded.",
+        keywords: "summary compare",
+      },
+      {
+        id: "filelog", cmd: "git log --follow -- <file>",
+        brief: "Trace one file through renames.",
+        detail: "Works with a single path. Add -p before -- to inspect each patch. Rename detection is heuristic.",
+        keywords: "history move rename",
+      },
+      {
+        id: "blame", cmd: "git blame -- <file>",
+        brief: "Identify the last change to each line.",
+        detail: "Shows a commit, author and time per line. Add -w before -- to ignore whitespace-only differences.",
+        keywords: "who author annotate",
+      },
+      {
+        id: "outgoing", cmd: "git log <base>..HEAD --oneline",
+        brief: "List commits unique to the current side.",
+        detail: "Two dots in git log select commits reachable from HEAD that are not reachable from the base. Change the base to compare another branch.",
+        keywords: "compare range PR",
+      },
+    ],
+  },
+  {
+    id: 'merge', name: 'Merge & rebase', icon: 'merge', color: 'green',
+    items: [
+      {
+        id: "merge", cmd: "git merge <branch>",
+        brief: "Bring another branch into this one.",
+        detail: "Switch to the receiving branch first. Git may fast-forward it or create a merge commit. Start with a clean working tree so you can abort safely.",
+        keywords: "combine integrate",
+      },
+      {
+        id: "ff", cmd: "git merge --ff-only <branch>",
+        brief: "Merge only if no merge commit is needed.",
+        detail: "If histories diverged, Git refuses to move the branch. Inspect git log --graph --oneline --all before choosing how to integrate.",
+        keywords: "fast forward",
+      },
+      {
+        id: "rebase", cmd: "git rebase <base>",
+        brief: "Replay this branch on a new base.",
+        detail: "Fetch first if the base is origin/main. Replayed commits get new IDs. Use on a private branch or coordinate with everyone sharing it.",
+        keywords: "rewrite history update",
+        warn: "Rewrites commits",
+      },
+      {
+        id: "interactive", cmd: "git rebase -i HEAD~3",
+        brief: "Edit, squash, or reorder the last three commits.",
+        detail: "For a linear private branch with at least three commits above the base. Keep the first pick, then use squash or fixup to fold the next commit into it. Save and close the editor.",
+        keywords: "interactive squash combine fixup",
+        warn: "Rewrites commits",
+      },
+      {
+        id: "pick", cmd: "git cherry-pick <commit>",
+        brief: "Apply one commit to the current branch.",
+        detail: "Start clean and inspect the source first. For conflicts, resolve and stage each path, then run git cherry-pick --continue or use --abort to cancel.",
+        keywords: "copy backport cherry pick",
+      },
+      {
+        id: "conflicts", cmd: "git diff --name-only --diff-filter=U",
+        brief: "List unresolved files.",
+        detail: "Edit each file, remove the conflict markers and stage the result with git add. For an intended deletion use git rm. Check git status before continuing.",
+        keywords: "conflict unmerged",
+      },
+      {
+        id: "mergeContinue", cmd: "git merge --continue",
+        brief: "Finish a merge after resolving conflicts.",
+        detail: "Stage each resolution, review git diff --staged, then continue. Git may open an editor for the merge message.",
+        keywords: "conflict finish",
+      },
+      {
+        id: "mergeAbort", cmd: "git merge --abort",
+        brief: "Cancel a merge in progress.",
+        detail: "Git attempts to restore the pre-merge state. Copy any manual resolutions you want to keep elsewhere first. Earlier uncommitted edits may be difficult to reconstruct.",
+        keywords: "undo conflict cancel",
+        warn: "Discards merge resolutions",
+      },
+      {
+        id: "continue", cmd: "git rebase --continue",
+        brief: "Resume a paused rebase.",
+        detail: "Stage your resolutions first. More commits may pause with new conflicts. Repeat until git status reports the rebase is complete.",
+        keywords: "conflict finish",
+      },
+      {
+        id: "abort", cmd: "git rebase --abort",
+        brief: "Return to the branch before the rebase.",
+        detail: "Save any manual resolutions you need elsewhere first. This stops the whole rebase and restores its starting point.",
+        keywords: "undo conflict cancel",
+        warn: "Discards rebase progress",
+      },
+    ],
+  },
+  {
+    id: 'stash', name: 'Stashing', icon: 'box', color: 'orange',
+    items: [
+      {
+        id: "stash", cmd: "git stash push -m \"<message>\"",
+        brief: "Set aside changes to tracked files.",
+        detail: "Saves tracked edits, including staged changes, and cleans them from the working tree. Use -u to include untracked files.",
+        keywords: "shelve temporary save",
+      },
+      {
+        id: "stashAll", cmd: "git stash push -u -m \"<message>\"",
+        brief: "Stash tracked and untracked changes.",
+        detail: "Ignored files stay in place. Check git stash list and git status before switching branches. Stashes live in the local repository.",
+        keywords: "shelve temporary save",
+      },
+      {
+        id: "list", cmd: "git stash list",
+        brief: "List saved stashes, newest first.",
+        detail: "The newest entry is stash@{0}. Indices shift when you add or remove an entry, so check the list before selecting one.",
+        keywords: "shelf",
+      },
+      {
+        id: "stashShow", cmd: "git stash show -p -u \"stash@{0}\"",
+        brief: "Inspect the latest stash as a patch.",
+        detail: "Includes untracked files saved with the stash on modern Git. Change the number to inspect another entry.",
+        keywords: "diff preview",
+      },
+      {
+        id: "apply", cmd: "git stash apply \"stash@{0}\"",
+        brief: "Restore a stash and keep the saved entry.",
+        detail: "Apply on a clean tree. Add --index before the stash name to try to restore staging as well. Resolve conflicts before continuing.",
+        keywords: "recover unstash",
+      },
+      {
+        id: "pop", cmd: "git stash pop",
+        brief: "Apply the latest stash and drop it on success.",
+        detail: "If there are conflicts, Git keeps the stash. Inspect git stash list before dropping anything. For a safer first look, use apply.",
+        keywords: "restore unstash",
+        warn: "Removes the entry on success",
+      },
+      {
+        id: "drop", cmd: "git stash drop \"stash@{0}\"",
+        brief: "Remove one saved stash.",
+        detail: "Check git stash list and inspect the patch first. Stash numbers can change. A dropped entry can be difficult to recover.",
+        keywords: "delete discard",
+        warn: "Deletes a stash",
+      },
+    ],
+  },
+  {
+    id: 'undo', name: 'Undo & recovery', icon: 'undo', color: 'orange',
+    items: [
+      {
+        id: "unstage", cmd: "git restore --staged -- <file>",
+        brief: "Unstage a file and keep your edits.",
+        detail: "Resets this index entry to HEAD and leaves the working file alone. Before the very first commit, use git rm --cached -- followed by the path instead.",
+        keywords: "undo add index reset",
+      },
+      {
+        id: "discard", cmd: "git restore -- <file>",
+        brief: "Discard unstaged edits in one tracked file.",
+        detail: "Review git diff for this path first. Git copies the staged version over the working file. Edits never saved to Git may be unrecoverable.",
+        keywords: "undo checkout revert discard",
+        warn: "Overwrites local edits",
+      },
+      {
+        id: "amendFiles", cmd: "git commit --amend --no-edit",
+        brief: "Fold staged edits into the last commit.",
+        detail: "Use this to include a forgotten file without editing the message. Review git diff --staged first. Keep this to unpublished history.",
+        keywords: "fix last forgot",
+        warn: "Rewrites the last commit",
+      },
+      {
+        id: "amend", cmd: "git commit --amend",
+        brief: "Replace the last commit or edit its message.",
+        detail: "Review git diff --staged. Even when you only intend to change the message, any staged edits are included. Use on unpublished commits.",
+        keywords: "fix typo message rename",
+        warn: "Rewrites the last commit",
+      },
+      {
+        id: "soft", cmd: "git reset --soft HEAD~1",
+        brief: "Undo the last commit and keep changes staged.",
+        detail: "Use on an unpublished branch with a parent commit. Only the branch tip moves. Existing index contents and working files stay as they were.",
+        keywords: "uncommit undo local keep",
+        warn: "Moves the branch tip",
+      },
+      {
+        id: "mixed", cmd: "git reset --mixed HEAD~1",
+        brief: "Undo the last commit and unstage changes.",
+        detail: "Use on an unpublished branch with a parent commit. The index resets to that parent. Working files stay put, including files that may become untracked.",
+        keywords: "uncommit undo local keep",
+        warn: "Resets the index and branch tip",
+      },
+      {
+        id: "revert", cmd: "git revert <commit>",
+        brief: "Reverse a commit with a new commit.",
+        detail: "Start clean and inspect the commit first. This preserves shared history. For a merge commit, identify the correct mainline parent before using -m. Resolve conflicts or use git revert --abort.",
+        keywords: "undo published pushed shared rollback",
+      },
+      {
+        id: "reflog", cmd: "git reflog show HEAD",
+        brief: "Find previous positions of HEAD.",
+        detail: "Use this local record after a reset or rebase. Inspect the candidate with git show, then create a rescue branch at that ID. Older entries can expire.",
+        keywords: "recover lost deleted restore",
+      },
+      {
+        id: "rescue", cmd: "git branch rescue <commit>",
+        brief: "Protect a lost commit with a new branch.",
+        detail: "Use the verified commit ID from git reflog. Pick an unused name. This creates a reference without switching branches or editing your files.",
+        keywords: "recover lost deleted detached",
+      },
+      {
+        id: "hard", cmd: "git reset --hard <commit>",
+        brief: "Reset the branch, index, and tracked files.",
+        detail: "Inspect the target and back up your work first. A backup branch saves commits only. Uncommitted edits and untracked paths in the way can be lost. Avoid on shared branches.",
+        keywords: "discard wipe undo",
+        warn: "Can destroy local work",
+      },
+    ],
+  },
+  {
+    id: 'tags', name: 'Tags & releases', icon: 'tag', color: 'blue',
+    items: [
+      {
+        id: "tags", cmd: "git tag --list",
+        brief: "List local tags.",
+        detail: "Add a quoted pattern such as \"v2.*\" to show only matching releases. Add --sort=-version:refname to put newer version numbers first.",
+        keywords: "versions",
+      },
+      {
+        id: "fetchTags", cmd: "git fetch origin --tags",
+        brief: "Fetch tags from origin.",
+        detail: "Fetches tags alongside the configured branch refs. Review existing tags if Git refuses a conflicting update.",
+        keywords: "sync release",
+      },
+      {
+        id: "tag", cmd: "git tag -a <tag> -m \"<message>\"",
+        brief: "Create an annotated tag at HEAD.",
+        detail: "An annotated tag stores a message and tagger details. Append a commit ID to tag an earlier snapshot.",
+        keywords: "release version",
+      },
+      {
+        id: "pushTag", cmd: "git push origin <tag>",
+        brief: "Publish a single tag.",
+        detail: "Check the target with git show first. If a branch uses the same name, specify the full refs/tags/ name instead.",
+        keywords: "release upload",
+      },
+      {
+        id: "describe", cmd: "git describe --tags --always",
+        brief: "Describe HEAD using a reachable tag.",
+        detail: "May include a distance and abbreviated ID, or only the ID when there is no reachable tag. Useful for build metadata.",
+        keywords: "version build",
+      },
+      {
+        id: "archive", cmd: "git archive -o <archive> <tag>",
+        brief: "Export a tagged snapshot as an archive.",
+        detail: "The filename extension selects the output format. Use a new .zip filename to avoid replacing an existing archive. This excludes the .git directory and local edits.",
+        keywords: "zip release export",
+        warn: "Can overwrite an archive",
+      },
+    ],
+  },
+  {
+    id: 'search', name: 'Search & debug', icon: 'search', color: 'green',
+    items: [
+      {
+        id: "grep", cmd: "git grep -n \"<text>\"",
+        brief: "Find a pattern in tracked files.",
+        detail: "Prints matching lines and line numbers. Add -F to treat the search as literal text instead of a regular expression.",
+        keywords: "find string code regex",
+      },
+      {
+        id: "pickaxe", cmd: "git log -S \"<text>\" -p",
+        brief: "Find commits that changed a string’s count.",
+        detail: "Useful for locating when code appeared or disappeared. A move within a file can leave the count unchanged. Try -G for matching changed lines.",
+        keywords: "pickaxe find search string",
+      },
+      {
+        id: "message", cmd: "git log --oneline --grep=\"<text>\"",
+        brief: "Search commit messages.",
+        detail: "Add -i to ignore case. This searches log messages. Use git log -S to search content changes.",
+        keywords: "find search",
+      },
+      {
+        id: "author", cmd: "git log --oneline --author=\"<name>\"",
+        brief: "Filter commits by author.",
+        detail: "Matches an author name or email pattern. Combine with --since=\"2 weeks ago\" to narrow the time range.",
+        keywords: "who history",
+      },
+      {
+        id: "bisect", cmd: "git bisect start HEAD <good>",
+        brief: "Start a search for a regression.",
+        detail: "Begin on a clean tree with HEAD known bad and an older commit known good. Git checks out test revisions. Mark each good or bad, then use git bisect reset.",
+        keywords: "bug binary search find regression",
+      },
+      {
+        id: "good", cmd: "git bisect good",
+        brief: "Mark the tested revision as working.",
+        detail: "Run only during a bisect. Git narrows the range and may check out another candidate for you to test.",
+        keywords: "debug pass",
+      },
+      {
+        id: "bad", cmd: "git bisect bad",
+        brief: "Mark the tested revision as broken.",
+        detail: "Use only when the original failure is present. If the revision cannot be tested, use git bisect skip. Finish with git bisect reset.",
+        keywords: "debug fail",
+      },
+      {
+        id: "bisectReset", cmd: "git bisect reset",
+        brief: "End a bisect and return to the start.",
+        detail: "Save the reported culprit ID first. Git returns to the checkout you had before starting the search.",
+        keywords: "stop abort cancel",
+      },
+    ],
+  },
+  {
+    id: 'trees', name: 'Worktrees & cleanup', icon: 'layers', color: 'violet',
+    items: [
+      {
+        id: "worktrees", cmd: "git worktree list",
+        brief: "List linked working directories.",
+        detail: "Each worktree has separate files, HEAD and staging area. Local branches and the object database are shared.",
+        keywords: "parallel folders",
+      },
+      {
+        id: "worktree", cmd: "git worktree add -b <branch> <dir> <base>",
+        brief: "Start a new branch in a second folder.",
+        detail: "Use a new branch name and an unused sibling directory. This lets you work on a fix without stashing your current changes.",
+        keywords: "parallel hotfix",
+      },
+      {
+        id: "existing", cmd: "git worktree add <dir> <branch>",
+        brief: "Check out a branch in another folder.",
+        detail: "Use an existing branch that is not currently checked out in another worktree. The current directory stays unchanged.",
+        keywords: "parallel checkout",
+      },
+      {
+        id: "removeTree", cmd: "git worktree remove <dir>",
+        brief: "Remove a clean linked worktree.",
+        detail: "Review the target directory for ignored files you might need. Save them elsewhere. Removing the folder leaves its branch intact.",
+        keywords: "cleanup delete",
+        warn: "Deletes a worktree folder",
+      },
+      {
+        id: "cleanPreview", cmd: "git clean -nd",
+        brief: "Preview removal of untracked paths.",
+        detail: "Run from the directory you intend to clean. Shows untracked files and directories that git clean -fd would remove. Ignored paths are normally skipped.",
+        keywords: "dry run delete",
+      },
+      {
+        id: "clean", cmd: "git clean -fd",
+        brief: "Remove untracked files and directories.",
+        detail: "Run git clean -nd from the same directory first. Back up anything you need. Git cannot restore files it never tracked. Avoid adding -x, which also includes ignored files.",
+        keywords: "wipe delete cleanup",
+        warn: "Permanently deletes untracked files",
+      },
+    ],
+  },
+];
+
+export const workflows = [
+  {
+    short: "Feature branch", icon: "branch",
+    title: "Publish a feature branch",
+    lead: "Start in a clean clone that uses main and origin. Work through one command at a time. Edit the sample branch, path and message to match your work.",
+    steps: [
+      {
+        title: "Check your starting point",
+        note: "Save pending changes before switching branches.",
+        command: "git status",
+      },
+      {
+        title: "Switch to the base branch",
+        note: "Use your project’s default branch here.",
+        command: "git switch main",
+      },
+      {
+        title: "Get the latest changes",
+        note: "Stop and inspect the history if Git reports divergence.",
+        command: "git pull --ff-only",
+      },
+      {
+        title: "Create your branch",
+        note: "Pick an unused name, then make your changes and run your tests.",
+        command: "git switch -c feature/login",
+      },
+      {
+        title: "Stage the intended files",
+        note: "Check git status first. Repeat for each path you want to include.",
+        command: "git add -- README.md",
+      },
+      {
+        title: "Review the patch",
+        note: "Check for accidental edits and private data.",
+        command: "git diff --staged",
+      },
+      {
+        title: "Make a commit",
+        note: "Describe what changed.",
+        command: "git commit -m \"Clarify the login instructions\"",
+      },
+      {
+        title: "Publish and set tracking",
+        note: "Open a pull request on your Git host with main as the base.",
+        command: "git push -u origin HEAD",
+      },
+    ],
+  },
+  {
+    short: "Review a branch", icon: "search",
+    title: "Review a branch before merging",
+    lead: "Compare a remote feature branch with the current remote main. This review leaves your checkout in place.",
+    steps: [
+      {
+        title: "Refresh remote branches",
+        note: "Confirm origin points to the expected repository.",
+        command: "git fetch origin",
+      },
+      {
+        title: "Read the commit list",
+        note: "Two dots in git log show commits on the feature side only.",
+        command: "git log --oneline origin/main..origin/feature/login",
+      },
+      {
+        title: "Check the scope",
+        note: "Three dots in git diff start at the common ancestor.",
+        command: "git diff --stat origin/main...origin/feature/login",
+      },
+      {
+        title: "Read the patch",
+        note: "Review every change the feature introduces. Press q to leave the pager.",
+        command: "git diff origin/main...origin/feature/login",
+      },
+      {
+        title: "Check patch hygiene",
+        note: "Check for whitespace errors or leftover conflict markers. Run the project’s tests in a separate checkout if needed.",
+        command: "git diff --check origin/main...origin/feature/login",
+      },
+    ],
+  },
+  {
+    short: "Resolve a conflict", icon: "merge",
+    title: "Finish a conflicted merge",
+    lead: "Use this sequence when git status says a merge is in progress. For a rebase or cherry-pick, use the matching continue command instead.",
+    steps: [
+      {
+        title: "Confirm the operation",
+        note: "If you would rather abandon this merge, save any resolutions you need and consult the Undo guide.",
+        command: "git status",
+      },
+      {
+        title: "Find unresolved paths",
+        note: "Edit each file. Choose the final content and remove all conflict markers.",
+        command: "git diff --name-only --diff-filter=U",
+      },
+      {
+        title: "Mark the resolution",
+        note: "Stage each resolved file. If a file should be deleted, use git rm for that path.",
+        command: "git add -- README.md",
+      },
+      {
+        title: "Check the result",
+        note: "Run git status again. When no unmerged paths remain, inspect the staged patch and run the tests.",
+        command: "git diff --staged",
+      },
+      {
+        title: "Complete the merge",
+        note: "Save the merge message if Git opens an editor. Confirm the result with git status.",
+        command: "git merge --continue",
+      },
+    ],
+  },
+  {
+    short: "Rebase a branch", icon: "layers",
+    title: "Update a private branch with rebase",
+    lead: "Use a clean, unpublished feature branch. Rebase can replace commits with new ones. Keep a backup branch until you have verified the result.",
+    steps: [
+      {
+        title: "Verify your branch",
+        note: "Confirm you are on the feature branch with a clean working tree.",
+        command: "git status -sb",
+      },
+      {
+        title: "Save a reference",
+        note: "Choose an unused name for your backup.",
+        command: "git branch backup/before-rebase",
+      },
+      {
+        title: "Refresh main",
+        note: "Fetch the latest remote state.",
+        command: "git fetch origin",
+      },
+      {
+        title: "Replay your commits",
+        note: "If Git pauses, resolve each conflict, stage the paths and run git rebase --continue. To cancel, run git rebase --abort.",
+        command: "git rebase origin/main",
+      },
+      {
+        title: "Review the rebased work",
+        note: "Run tests and compare against your backup before publishing.",
+        command: "git diff origin/main...HEAD",
+      },
+    ],
+  },
+  {
+    short: "Pause local work", icon: "box",
+    title: "Set work aside and bring it back",
+    lead: "Save tracked and untracked edits locally. Ignored files stay in the working tree. Keep the stash until you have verified the restored files.",
+    steps: [
+      {
+        title: "Review what will be saved",
+        note: "Take note of the starting branch.",
+        command: "git status",
+      },
+      {
+        title: "Save the changes",
+        note: "Confirm the stash was created. Check git status before doing other work.",
+        command: "git stash push -u -m \"WIP login form\"",
+      },
+      {
+        title: "Find your entry",
+        note: "Return to your original branch with a clean tree. Stash numbers can change.",
+        command: "git stash list",
+      },
+      {
+        title: "Inspect the entry",
+        note: "Substitute the current number of the stash you want.",
+        command: "git stash show -p -u \"stash@{0}\"",
+      },
+      {
+        title: "Apply it and keep a copy",
+        note: "Add --index if you also want to restore staging. Resolve conflicts and check git status.",
+        command: "git stash apply \"stash@{0}\"",
+      },
+    ],
+  },
+  {
+    short: "Recover a commit", icon: "history",
+    title: "Rescue a commit after a reset",
+    lead: "Work in the same clone where the commit existed. Reflogs are local and can expire. This procedure protects the commit without moving your active branch.",
+    steps: [
+      {
+        title: "Look through recent HEAD positions",
+        note: "Find the entry before the reset. Copy its commit ID.",
+        command: "git reflog show HEAD",
+      },
+      {
+        title: "Verify the snapshot",
+        note: "Replace the sample ID with the candidate you found. Read the subject and the patch.",
+        command: "git show a1b2c3d",
+      },
+      {
+        title: "Protect the commit",
+        note: "Use the verified ID and a fresh branch name.",
+        command: "git branch rescue a1b2c3d",
+      },
+      {
+        title: "Verify the new branch",
+        note: "Inspect the branch before deciding whether to switch, merge or cherry-pick.",
+        command: "git log -1 --oneline rescue",
+      },
+    ],
+  },
+  {
+    short: "Find a regression", icon: "bolt",
+    title: "Find the first bad commit",
+    lead: "Start from a known broken commit and identify an older working revision. You need a repeatable test that distinguishes the two.",
+    steps: [
+      {
+        title: "Start clean",
+        note: "Bisect will check out different commits. Save your edits first.",
+        command: "git status",
+      },
+      {
+        title: "Set both endpoints",
+        note: "Here HEAD is broken and v1.1.0 works. Replace the tag with your verified good revision.",
+        command: "git bisect start HEAD v1.1.0",
+      },
+      {
+        title: "Test the revision Git selected",
+        note: "If it works, run the command below. If it fails, use git bisect bad instead. Use git bisect skip for an untestable revision. Repeat until Git reports the first bad commit.",
+        command: "git bisect good",
+      },
+      {
+        title: "Return to the original checkout",
+        note: "Record the reported ID, then end the session. You can inspect that ID with git show.",
+        command: "git bisect reset",
+      },
+    ],
+  },
+];
+
+export const undoCases = [
+  {
+    short: "Uncommitted edits", icon: "file",
+    title: "The change is still in my files",
+    options: [
+      {
+        label: "Keep a backup",
+        heading: "Save the edits in a stash",
+        text: "Check the affected paths first. This saves tracked and untracked work across the repository and leaves ignored files alone.",
+        commands: [{ id: 'status' }, { id: 'stashAll' }, { id: 'list' }],
+        outcome: "Your edits remain in a local stash. Restore them with git stash apply.",
+      },
+      {
+        label: "Discard one file’s edits",
+        heading: "Restore the staged version",
+        text: "Inspect the unstaged diff for the file. The next command replaces its working copy with the version in the index.",
+        commands: [{ id: 'diff', example: 'git diff -- README.md' }, { id: 'discard' }],
+        outcome: "Any staged changes stay staged. Unsaved edits to this path can be lost.",
+      },
+    ],
+  },
+  {
+    short: "Staged changes", icon: "layers",
+    title: "I staged the wrong file",
+    options: [
+      {
+        label: "Existing repository",
+        heading: "Unstage just that path",
+        text: "Review the staged patch, then restore only the index entry from HEAD. Check the file path before copying.",
+        commands: [{ id: 'staged' }, { id: 'unstage' }, { id: 'status' }],
+        outcome: "Your working file stays as it was. A newly added file becomes untracked.",
+      },
+      {
+        label: "Before the first commit",
+        heading: "Remove the new file from the index",
+        text: "There is no HEAD yet. Review the file and remove only its index entry. If Git refuses, inspect the staged and working copies before proceeding.",
+        commands: [{ id: 'status' }, { id: 'untrack', example: 'git rm --cached -- README.md' }, { id: 'status' }],
+        outcome: "The local file stays on disk. Add it to .gitignore if it should stay private.",
+      },
+    ],
+  },
+  {
+    short: "Local commit", icon: "branch",
+    title: "My last commit is still local",
+    options: [
+      {
+        label: "Keep changes staged",
+        heading: "Move back one commit",
+        text: "Use for an unpublished, non-merge tip with a parent. Start clean and verify the latest commit first.",
+        commands: [{ id: 'status' }, { id: 'log' }, { id: 'soft' }],
+        outcome: "The branch moves to the parent. The undone changes are staged, ready to recommit.",
+      },
+      {
+        label: "Keep changes unstaged",
+        heading: "Reset the staging area too",
+        text: "For an unpublished, non-merge tip with a parent. Begin with a clean working tree. Files added by that commit can become untracked.",
+        commands: [{ id: 'status' }, { id: 'log' }, { id: 'mixed' }],
+        outcome: "Your files remain on disk. Review and stage just the changes you want.",
+      },
+      {
+        label: "Fix the message",
+        heading: "Amend the last commit",
+        text: "Make sure git diff --staged is empty so you only change the message. Edit the text in the editor, save and close it.",
+        commands: [{ id: 'staged' }, { id: 'amend' }],
+        outcome: "The replacement commit gets a new ID. Keep this to unpublished work.",
+      },
+      {
+        label: "Add a forgotten file",
+        heading: "Amend without changing the message",
+        text: "Stage the missing file and verify the whole staged patch before amending.",
+        commands: [{ id: 'add' }, { id: 'staged' }, { id: 'amendFiles' }],
+        outcome: "The previous commit is replaced with one that includes the staged changes.",
+      },
+    ],
+  },
+  {
+    short: "Published commit", icon: "cloud",
+    title: "Other people may have my commit",
+    options: [
+      {
+        label: "Ordinary commit",
+        heading: "Create a revert commit",
+        text: "Start on the correct, up-to-date branch with a clean tree. Replace HEAD in both examples with the verified ID if the bad commit is older. For a merge, identify the mainline parent first.",
+        commands: [{ id: 'status' }, { id: 'show' }, { id: 'revert' }],
+        outcome: "The original history stays intact. Test the new commit, then publish it through your normal review process.",
+      },
+      {
+        label: "Revert conflict",
+        heading: "Finish or cancel a revert",
+        text: "Resolve each file and stage the desired content. To finish, run git revert --continue. To abandon the revert, save any resolutions you need first and run git revert --abort instead.",
+        commands: [{ id: 'status' }, { id: 'conflicts' }, { id: 'add' }],
+        outcome: "Check git status before continuing. A completed revert records a new commit.",
+      },
+    ],
+  },
+  {
+    short: "Operation in progress", icon: "merge",
+    title: "I need to stop an operation",
+    options: [
+      {
+        label: "Merge",
+        heading: "Cancel the current merge",
+        text: "Confirm a merge is in progress and save manual resolutions elsewhere. Git may be unable to reconstruct edits made before the merge.",
+        commands: [{ id: 'status' }, { id: 'mergeAbort' }],
+        outcome: "Check git status and review your files after the abort.",
+      },
+      {
+        label: "Rebase",
+        heading: "Cancel the current rebase",
+        text: "Confirm a rebase is in progress. Save manual resolutions elsewhere before aborting.",
+        commands: [{ id: 'status' }, { id: 'abort' }],
+        outcome: "Git returns to the original checkout and discards rebase progress.",
+      },
+      {
+        label: "Bisect",
+        heading: "End the current search",
+        text: "Record your findings before resetting the session.",
+        commands: [{ id: 'bisectReset' }],
+        outcome: "Git returns to the checkout from before the search.",
+      },
+    ],
+  },
+  {
+    short: "Missing commit", icon: "history",
+    title: "A commit disappeared after a reset or rebase",
+    options: [
+      {
+        label: "Find the commit",
+        heading: "Create a rescue branch",
+        text: "In the original clone, find the previous tip in the reflog. Replace a1b2c3d in both commands with the candidate ID. Check the patch before creating the new branch. Reflog entries can expire.",
+        commands: [{ id: 'reflog' }, { id: 'show', example: 'git show a1b2c3d' }, { id: 'rescue' }],
+        outcome: "The new branch keeps the commit reachable. Your current branch and files stay in place.",
+      },
+    ],
+  },
+];

@@ -1,0 +1,853 @@
+/* Fonts and branch artwork from the original sheet. See public/assets/git-cheat-sheet/OFL.txt. */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/assets/git-cheat-sheet/dm-sans-400.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/assets/git-cheat-sheet/dm-sans-700.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/assets/git-cheat-sheet/dm-mono-400.ttf') format('truetype');
+  font-display: swap;
+}
+
+.git-sheet {
+  --paper: #f8fafb;
+  --surface: #fff;
+  --soft: #f0f4f6;
+  --heading: var(--ink);
+  --body: #414f61;
+  --secondary: #5d6879;
+  --edge: #dfe6ee;
+  --track: #c8d2db;
+  --brand: #f45132;
+  --orange: #c43c20;
+  --peach: #ffebe5;
+  --blue: #2866b7;
+  --ice: #e6effe;
+  --green: #067461;
+  --mint: #e1f6f1;
+  --violet: #6c4ac5;
+  --lilac: #f0eaff;
+  --gold: #ab6900;
+  --warn: #93510c;
+  --sand: #fff2da;
+  --mono: 'DM Mono', ui-monospace, Consolas, monospace;
+  --padding: clamp(24px, 4.5%, 64px);
+  container-type: inline-size;
+  color-scheme: light;
+  color: var(--heading);
+  background: var(--paper);
+  min-height: 100vh;
+
+  &[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #12191f;
+    --surface: #1c252e;
+    --soft: #252f39;
+    --heading: #f0f4f8;
+    --body: #cbd5df;
+    --secondary: #adbcca;
+    --edge: #34424e;
+    --track: #526370;
+    --orange: #ff9275;
+    --brand: #ff7456;
+    --peach: #492b23;
+    --blue: #8dbfff;
+    --ice: #1b344f;
+    --green: #75dfc7;
+    --mint: #143c37;
+    --violet: #c1afff;
+    --lilac: #322c50;
+    --gold: #ffcb66;
+    --warn: #ffcf86;
+    --sand: #42311b;
+  }
+
+  .article-header {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 12px 4%;
+    align-content: center;
+    padding: 32px max(var(--padding), (100% - 1260px) / 2);
+    min-height: 170px;
+    background: var(--surface);
+    border-color: var(--edge);
+  }
+
+  .back-link { color: var(--green); align-self: end; }
+  .back-link:hover { text-decoration: underline; }
+  .back-link::before { content: '← '; }
+  .back-link::after { content: none; }
+
+  .article-header h1 {
+    color: var(--heading);
+    font-size: clamp(2rem, 4.8cqw, 3.85rem);
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
+  }
+
+  .git-map {
+    grid-area: 1 / 2 / 3;
+    width: 100%;
+    align-self: center;
+    height: clamp(120px, 13cqw, 162px);
+    margin-block: -16px;
+    background:
+      radial-gradient(ellipse 65% 80%, transparent 35%, var(--surface) 90%),
+      radial-gradient(var(--edge) 1px, transparent 1.15px) center / 16px 16px;
+
+    text { font: 14px var(--mono); fill: currentColor; }
+    .main { color: var(--brand); }
+    .feature { color: #8464df; }
+    .fix { color: #16aa91; }
+    .route { stroke: currentColor; stroke-width: 3.3; stroke-linecap: round; fill: none; }
+    .node { fill: var(--surface); stroke: currentColor; stroke-width: 3.3; }
+    .tag { stroke: currentColor; stroke-opacity: .38; stroke-width: 1; rx: 7px; }
+    .violet { color: var(--violet); }
+    .orange { color: var(--orange); }
+    .green { color: var(--green); }
+  }
+
+  .git-workspace, dialog, .sheet-toast {
+    font: 15px/1.5 'DM Sans', system-ui, sans-serif;
+  }
+
+  .git-workspace { --toolbar-height: 72px; }
+  .sheet-width { width: min(1260px, 100% - 2 * var(--padding)); margin-inline: auto; }
+  h2, h3, p, ol { margin: 0; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.035em; }
+  h3 { font-size: 18px; letter-spacing: -.02em; }
+  code, kbd { font-family: var(--mono); font-weight: 400; font-variant-ligatures: none; }
+  input, select, button { color: inherit; font: inherit; }
+  input { min-width: 0; }
+  button, select { cursor: pointer; }
+  button { display: inline-flex; align-items: center; gap: 7px; border: 0; padding: 0; background: none; }
+  button:focus-visible, a:focus-visible, select:focus-visible, .example input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  [hidden], .print-only { display: none; }
+  noscript { display: block; padding: 12px var(--padding); }
+
+  .git-icon {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  kbd {
+    font-size: 13px;
+    background: var(--soft);
+    color: var(--secondary);
+    border: 1px solid var(--edge);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 2px 7px;
+    min-width: 26px;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .sheet-button, .icon-button, .copy-example {
+    flex: none;
+    justify-content: center;
+    border-radius: 7px;
+    color: var(--body);
+    min-height: 38px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .sheet-button, .copy-example {
+    padding: 7px 14px;
+    line-height: 1.35;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+  }
+
+  .sheet-button .git-icon, .copy-example .git-icon { width: 17px; height: 17px; }
+  .icon-button { width: 36px; color: var(--secondary); }
+  .sheet-button:hover, .icon-button:hover { background: var(--soft); color: var(--heading); }
+  .sheet-button[aria-pressed=true], .copied { background: var(--mint); color: var(--green); border-color: var(--green); }
+
+  /* The reference controls stay available when browsing a long list of commands. */
+  .sheet-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--surface);
+    border-bottom: 1px solid var(--edge);
+
+    .sheet-width, nav, .sheet-actions { display: flex; align-items: center; }
+    .sheet-width { min-height: calc(var(--toolbar-height) - 1px); gap: clamp(18px, 3cqw, 44px); }
+    .find-command {
+      margin-left: auto;
+      margin-right: calc(4px - clamp(18px, 3cqw, 44px));
+      width: 36px;
+      height: 38px;
+      justify-content: center;
+      color: var(--secondary);
+      border-radius: 7px;
+    }
+    .find-command:hover { color: var(--heading); background: var(--soft); }
+    .find-command span { display: none; }
+    nav { align-self: stretch; gap: clamp(14px, 2cqw, 32px); }
+    nav button { position: relative; height: 100%; font-weight: 700; color: var(--secondary); white-space: nowrap; }
+    nav button:hover, nav [aria-current] { color: var(--green); }
+    nav [aria-current]::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      background: var(--teal);
+      border-radius: 4px 4px 0 0;
+    }
+    .sheet-actions { gap: 4px; }
+    .sheet-button { margin-left: 8px; }
+  }
+
+  .command-search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 540px;
+    margin-left: auto;
+    gap: 10px;
+    height: 44px;
+    border-radius: 9px;
+    border: 1px solid var(--track);
+    padding: 0 11px 0 13px;
+    color: var(--secondary);
+    background: var(--paper);
+
+    &:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px var(--mint); }
+    input {
+      flex: 1;
+      width: 100%;
+      font-size: 16px;
+      padding: 0;
+      outline: none;
+      appearance: none;
+      color: var(--heading);
+      border: 0;
+      text-overflow: ellipsis;
+      background: none;
+    }
+    input::placeholder { color: var(--secondary); opacity: 1; }
+    input::-webkit-search-cancel-button { display: none; }
+    .icon-button { margin-right: -6px; min-height: 32px; width: 32px; }
+  }
+
+  .sheet-body {
+    display: grid;
+    grid-template-columns: 226px minmax(0, 1fr);
+    gap: clamp(24px, 3cqw, 44px);
+    align-items: start;
+    align-content: start;
+    min-height: 56vh;
+    padding-top: 30px;
+  }
+
+  .topics {
+    position: sticky;
+    top: calc(var(--toolbar-height) + 20px);
+    max-height: calc(100dvh - var(--toolbar-height) - 36px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--track) transparent;
+    padding: 4px;
+    margin: -4px;
+
+    button {
+      display: flex;
+      width: 100%;
+      min-height: 41px;
+      margin: 0 0 2px;
+      padding: 8px 10px;
+      gap: 10px;
+      border-radius: 7px;
+      font-size: 15px;
+      line-height: 1.3;
+      text-align: left;
+      color: var(--body);
+    }
+    button:hover { background: var(--soft); }
+    button[aria-pressed=true] { color: var(--green); background: var(--mint); }
+    button[aria-pressed=true], button:nth-child(-n+2) { font-weight: 700; }
+    button span { margin-left: auto; font: 12px var(--mono); }
+    .git-icon { width: 18px; height: 18px; }
+    h2 { font: 12px var(--mono); color: var(--secondary); letter-spacing: .08em; text-transform: uppercase; padding: 9px 10px 14px; }
+    h2:not(:first-child) { border-top: 1px solid var(--edge); margin-top: 13px; padding-top: 18px; }
+  }
+
+  .topic-picker { display: none; }
+
+  .command-group + .command-group { margin-top: 28px; }
+  .group-heading, .group-actions, .detail-heading, .command, .command-actions, .example,
+  .search-summary, .warning, .progress-row, .outcome, footer, footer a, .detail-heading a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .group-heading {
+    min-height: 41px;
+    margin-bottom: 12px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    h2 button { text-align: left; gap: 10px; letter-spacing: inherit; }
+    h2 button > .git-icon { color: var(--secondary); width: 16px; margin-left: -4px; }
+    h2 [aria-expanded=false] > .git-icon { transform: rotate(180deg); }
+  }
+
+  .symbol {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    border-radius: 9px;
+    width: 35px;
+    height: 35px;
+    color: var(--orange);
+    background: var(--peach);
+
+    &.green { color: var(--green); background: var(--mint); }
+    &.violet { color: var(--violet); background: var(--lilac); }
+    &.blue { color: var(--blue); background: var(--ice); }
+    .git-icon { width: 21px; height: 21px; }
+  }
+
+  .group-count {
+    font: 12px/21px var(--mono);
+    letter-spacing: 0;
+    min-width: 23px;
+    padding: 0 6px;
+    text-align: center;
+    color: var(--secondary);
+    background: var(--soft);
+    border-radius: 5px;
+  }
+
+  .group-actions, .progress-row button, footer button, footer a, .detail-heading a {
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--secondary);
+
+    .git-icon { width: 16px; height: 16px; }
+  }
+
+  .group-actions {
+    gap: 16px;
+
+    button { min-height: 28px; }
+    button:hover { color: var(--heading); }
+    .density { padding-right: 16px; border-right: 1px solid var(--edge); }
+    .density::after {
+      content: '';
+      width: 29px;
+      height: 17px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 8.5px 8.5px, #fff 5px, transparent 6px), var(--secondary);
+    }
+    .density[aria-pressed=true]::after {
+      background: radial-gradient(circle at 20.5px 8.5px, var(--surface) 5px, transparent 6px), var(--green);
+    }
+  }
+
+  .sheet-card {
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #121b2a04;
+    overflow: clip;
+  }
+
+  .command-row {
+    scroll-margin-top: calc(var(--toolbar-height) + 10px);
+    scroll-margin-bottom: 12px;
+
+    & + & { border-top: 1px solid var(--edge); }
+    &:hover, &:has(.command-main[aria-expanded=true]) { background: var(--paper); }
+  }
+
+  .command {
+    position: relative;
+    gap: 0;
+    padding: 0 14px 0 19px;
+  }
+
+  .command-main {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    text-align: left;
+    gap: 18px;
+    padding: 15px 110px 15px 0;
+    min-height: 60px;
+    border-radius: 4px;
+    scroll-margin-top: calc(var(--toolbar-height) + 14px);
+
+    &:focus-visible { outline-offset: -2px; }
+    code, .description { user-select: text; overflow-wrap: anywhere; }
+    code { font-size: 15px; letter-spacing: -.25px; white-space: pre-wrap; }
+    .git { color: var(--orange); }
+    .argument { color: var(--green); }
+    .description { font-size: 14.5px; line-height: 1.46; color: var(--body); }
+    .flag { display: inline-flex; vertical-align: middle; color: var(--warn); margin-right: 6px; }
+    .flag .git-icon { width: 16px; height: 16px; }
+    & > .git-icon { position: absolute; right: 17px; color: var(--secondary); }
+    &[aria-expanded=true] > .git-icon { transform: rotate(180deg); }
+  }
+
+  .command-actions {
+    position: absolute;
+    right: 45px;
+    gap: 1px;
+
+    .git-icon { width: 17px; height: 17px; }
+    [aria-pressed=true] { color: var(--gold); }
+    [aria-pressed=true] .git-icon { fill: currentColor; }
+  }
+
+  [data-compact=true] .command-main {
+    padding-block: 8px;
+    min-height: 44px;
+
+    code, .description { font-size: 13.5px; }
+  }
+
+  .command-detail {
+    border-top: 1px dashed var(--track);
+    margin: 0 19px;
+    padding: 16px 0 20px;
+
+    p { color: var(--body); line-height: 1.6; }
+  }
+
+  .detail-heading {
+    justify-content: space-between;
+    margin-bottom: 7px;
+
+    span { font: 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--secondary); }
+    a { color: var(--blue); }
+    a:hover { text-decoration: underline; }
+  }
+
+  .example {
+    margin-top: 12px;
+    gap: 7px;
+
+    input {
+      flex: 1;
+      width: 100%;
+      border: 1px solid var(--track);
+      border-radius: 7px;
+      padding: 9px 12px;
+      height: 42px;
+      font: 14px var(--mono);
+      letter-spacing: -.2px;
+      background: var(--surface);
+    }
+    .copy-example { color: var(--surface); background: var(--green); min-height: 42px; }
+    .copy-example:hover { filter: brightness(1.1); }
+  }
+
+  .warning {
+    margin: 12px 0;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--warn);
+    background: var(--sand);
+    border-radius: 7px;
+  }
+
+  .search-summary {
+    margin-bottom: 16px;
+    color: var(--body);
+    font-size: 14px;
+    font-weight: 700;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+
+    span { max-width: 100%; }
+    button { color: var(--green); }
+  }
+
+  .no-results {
+    padding: 48px 24px;
+    text-align: center;
+
+    .symbol { margin-bottom: 14px; }
+    p { margin: 8px auto 20px; color: var(--secondary); }
+  }
+
+  /* Guided workflows and recovery instructions. */
+  .guide {
+    h2 { font-size: 26px; }
+    p { color: var(--body); font-size: 15px; margin: 8px 0 0; line-height: 1.6; }
+    .guide-note { font-size: 13px; margin-top: 15px; color: var(--secondary); }
+    .example input { background: var(--paper); }
+  }
+
+  .progress-row {
+    gap: 12px;
+    color: var(--secondary);
+    font-size: 13px;
+    margin: 18px 0 13px;
+    flex-wrap: wrap;
+
+    progress { width: 105px; height: 9px; accent-color: var(--green); }
+    button { margin-left: auto; }
+    button:hover { color: var(--heading); }
+  }
+
+  .workflow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 22px;
+
+    & + & { border-top: 1px solid var(--edge); }
+    & > div { flex: 1; min-width: 0; }
+    p { font-size: 14.5px; margin-top: 4px; }
+    & > button {
+      flex: none;
+      width: 29px;
+      height: 29px;
+      justify-content: center;
+      font: 14px var(--mono);
+      background: var(--soft);
+      color: var(--body);
+      border-radius: 50%;
+      border: 1px solid var(--edge);
+    }
+    & > button:hover { border-color: var(--green); }
+    & > button[aria-pressed=true] { background: var(--mint); color: var(--green); border-color: var(--green); }
+  }
+
+  .undo-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .undo-recipe { padding: 21px 23px; margin-top: 18px; }
+  .undo-recipe h3 { font-size: 21px; }
+  .undo-recipe p { margin-bottom: 16px; }
+  .outcome { align-items: flex-start; color: var(--green); background: var(--mint); margin-top: 18px; padding: 16px 20px; border-radius: 9px; }
+  .outcome .git-icon { margin-top: 2px; }
+
+  footer {
+    margin-top: 44px;
+    padding: 22px 0 30px;
+    border-top: 1px solid var(--edge);
+    color: var(--secondary);
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    span { margin-right: auto; }
+    a:hover, button:hover { color: var(--heading); }
+  }
+
+  .back-top { position: fixed; bottom: 20px; right: 20px; z-index: 2; border-radius: 50%; width: 40px; height: 40px; padding: 0; box-shadow: 0 1px 7px #0002; }
+  .sheet-toast {
+    position: fixed;
+    bottom: 24px;
+    z-index: 4;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 18px;
+    border-radius: 9px;
+    background: var(--heading);
+    color: var(--surface);
+    box-shadow: 0 6px 24px #191c2120;
+    width: max-content;
+    max-width: 92vw;
+    font-size: 14px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .sheet-toast:empty { display: none; }
+
+  dialog {
+    width: min(440px, 93vw);
+    padding: 0;
+    background: var(--surface);
+    color: var(--heading);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px #17191c30;
+
+    &::backdrop { background: #12172165; }
+    & > div { padding: 24px; }
+    header, div > div { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding-block: 11px; }
+    header { padding-top: 0; }
+    div > div { border-bottom: 1px solid var(--edge); }
+    span { white-space: nowrap; }
+    p { margin-top: 16px; color: var(--secondary); font-size: 14px; }
+  }
+}
+
+@media (max-height: 820px) {
+  .git-sheet .topics button { font-size: 14px; min-height: 36px; padding-block: 6px; }
+}
+
+@container (max-width: 1060px) {
+  .git-sheet {
+    .sheet-toolbar .sheet-width { gap: 20px; }
+    .sheet-toolbar .find-command { margin-right: -16px; }
+    .sheet-toolbar .sheet-button { padding: 0; margin-left: 0; width: 36px; border: none; }
+    .sheet-toolbar .sheet-button span { display: none; }
+    .sheet-toolbar .sheet-button .git-icon { width: 19px; height: 19px; }
+    .sheet-body { grid-template-columns: 211px minmax(0, 1fr); gap: 24px; }
+    .topics button { font-size: 14px; gap: 8px; padding-inline: 9px; }
+    .command { padding-inline: 15px 10px; }
+    .command-main { padding-right: 106px; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+    .command-main code, .command-main .description { font-size: 14px; }
+    .command-actions { right: 37px; }
+    .command-main > .git-icon { right: 12px; }
+    .group-actions { gap: 11px; }
+    .group-actions .density { padding-right: 11px; }
+    .group-heading h2 { font-size: 20px; }
+    .group-heading h2 button { gap: 8px; }
+  }
+}
+
+@container (max-width: 940px) {
+  .git-sheet {
+    .article-header { min-height: 144px; padding-block: 26px; }
+    .git-workspace { --toolbar-height: 66px; }
+    .sheet-toolbar .sheet-width { gap: 14px; }
+    .sheet-toolbar .find-command { margin-right: -14px; }
+    .sheet-toolbar nav button { font-size: 14px; gap: 5px; }
+    .sheet-toolbar nav .git-icon { width: 16px; height: 16px; }
+    .sheet-toolbar .sheet-actions { gap: 0; }
+    .command-search { padding-left: 10px; gap: 8px; }
+    .command-search input { font-size: 15px; }
+    .command-search kbd { display: none; }
+    .topics { display: none; }
+    .sheet-body { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 23px; }
+    .topic-picker {
+      display: flex;
+      gap: 10px;
+
+      label { display: flex; align-items: center; min-width: 0; flex: 1; position: relative; }
+      label .git-icon { position: absolute; left: 13px; color: var(--secondary); }
+      label .git-icon:last-child { left: auto; right: 13px; }
+      select {
+        width: 100%;
+        height: 44px;
+        color: var(--body);
+        appearance: none;
+        background: var(--surface);
+        font-weight: 700;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        padding: 0 38px 0 42px;
+        min-width: 0;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+}
+
+@container (max-width: 830px) {
+  .git-sheet {
+    .sheet-toolbar nav .git-icon { display: none; }
+    .sheet-toolbar .sheet-actions > :first-child { display: none; }
+    .command-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  }
+}
+
+@container (max-width: 710px) {
+  .git-sheet {
+    .article-header { min-height: 125px; gap: 8px 12px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+    .git-map { height: auto; width: 100%; }
+    .git-map text, .git-map .tag { display: none; }
+    .git-map .route, .git-map .node { stroke-width: 5px; }
+    .article-header h1 { font-size: clamp(26px, 5.9cqw, 34px); }
+    .git-workspace { --toolbar-height: 115px; }
+    .sheet-toolbar {
+      nav { gap: 12px; justify-content: space-between; }
+      nav .git-icon { display: block; }
+      .sheet-width {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: 48px 44px;
+        gap: 11px 6px;
+
+        nav { grid-column: 1 / -1; }
+      }
+      .command-search { width: 100%; max-width: none; margin: 0; }
+      .command-search input { font-size: 16px; }
+      .find-command { justify-self: start; width: auto; margin: 0; padding: 0 4px; font-size: 14px; font-weight: 700; }
+      .find-command span { display: inline; }
+    }
+    .sheet-body { gap: 16px; padding-top: 18px; }
+    .command { padding-left: 14px; }
+    .command-main, [data-compact=true] .command-main {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3px;
+      padding-block: 12px;
+    }
+    [data-compact=true] .command-main { padding-block: 6px; gap: 0; }
+    .command-main .description { font-size: 13.5px; }
+    .command-main > .git-icon { display: none; }
+    .command-actions { right: 7px; }
+    .command-actions .icon-button { width: 39px; height: 41px; }
+    .command-main { padding-right: 83px; }
+    .command-detail { margin: 0 14px; padding-block: 13px 16px; }
+    .command-detail p { font-size: 14px; }
+    .example { gap: 4px; }
+    .example input { font-size: 16px; padding: 8px; }
+    .example .copy-example { padding-inline: 12px; }
+    .copy-example span { display: none; }
+    .group-heading { gap: 9px; min-height: 34px; margin-bottom: 10px; }
+    .group-heading h2 { font-size: 19px; }
+    .symbol { width: 31px; height: 31px; }
+    .symbol .git-icon { width: 18px; height: 18px; }
+    .group-actions { gap: 9px; }
+    .guide h2 { font-size: 23px; }
+    .guide p { font-size: 14px; }
+    .workflow-step { padding: 16px 14px; gap: 11px; }
+    .workflow-step h3 { font-size: 16px; }
+    .workflow-step .example { margin-left: -40px; }
+    .undo-recipe { padding: 17px 15px; }
+    .outcome { padding: 14px; }
+    .back-top { bottom: 10px; right: 10px; }
+    footer { gap: 10px; margin-top: 28px; }
+    dialog > div { padding: 18px; }
+  }
+}
+
+@container (max-width: 530px) {
+  .git-sheet {
+    .article-header { grid-template-columns: minmax(0, 1fr) 30%; min-height: 110px; padding: 20px; }
+    .article-header h1 { font-size: clamp(24px, 6.7cqw, 32px); }
+    .git-map { transform: scale(1.15); }
+    .sheet-width { width: calc(100% - 36px); }
+    .sheet-toolbar nav button { font-size: 13.5px; }
+    .sheet-toolbar nav .git-icon { width: 15px; height: 15px; }
+    .group-actions .density, .group-actions .git-icon { display: none; }
+    .group-actions button { font-size: 12px; }
+    .group-heading h2 { font-size: 18px; }
+    .group-heading h2 button { gap: 7px; }
+    .group-count { min-width: 19px; font-size: 11px; padding-inline: 4px; }
+    .command { padding: 0 12px; }
+    .command-main { padding: 15px 0 12px; gap: 5px; }
+    .command-main code { margin-right: 74px; min-height: 23px; }
+    .command-actions { right: 4px; top: 5px; }
+    .command-actions .icon-button { width: 36px; }
+    [data-compact=true] .command-main { padding-block: 10px 8px; gap: 4px; }
+    [data-compact=true] .command-actions { top: 1px; }
+    .detail-heading span { font-size: 10px; }
+    .undo-options .sheet-button { font-size: 13px; }
+    .sheet-toast { bottom: 56px; }
+  }
+}
+
+@container (max-width: 410px) {
+  .git-sheet {
+    .sheet-toolbar nav { gap: 6px; }
+    .sheet-toolbar nav button { font-size: 13px; gap: 4px; }
+    .group-heading h2 { font-size: 17px; }
+    .group-heading h2 button > .git-icon { display: none; }
+    .symbol { width: 27px; height: 27px; }
+    .topic-picker { gap: 7px; }
+    .topic-picker select { font-size: 14px; }
+    .progress-row progress { width: 62px; }
+  }
+}
+
+@container (max-width: 355px) {
+  .git-sheet {
+    .sheet-toolbar nav .git-icon, .command-search > .git-icon, .group-count { display: none; }
+    .sheet-toolbar .sheet-button, .sheet-toolbar .icon-button { width: 32px; }
+    .topic-picker .sheet-button { padding-inline: 10px; }
+    .article-header { grid-template-columns: minmax(0, 1fr) 25%; }
+  }
+}
+
+@media (scripting: none) {
+  .git-sheet {
+    .sheet-toolbar, .topics, .topic-picker, .group-actions, .command-actions, .command-main > .git-icon,
+    .group-heading h2 button > .git-icon, footer button { display: none; }
+    .sheet-body { display: block; }
+    .flag .print-only { display: inline; }
+    .command-main { padding-right: 0; }
+    .command-main code { margin-right: 0; }
+    button { cursor: default; }
+  }
+}
+
+@page git-reference {
+  margin: 12mm;
+  @bottom-left { content: 'Replace example values before use. Review flagged commands.  •  git-scm.com/docs'; font: 8pt sans-serif; }
+  @bottom-right { content: counter(page) ' / ' counter(pages); font: 8pt sans-serif; }
+}
+
+@media print {
+  body:has(.git-sheet) { page: git-reference; background: white; }
+  body:has(.git-sheet) .sidebar { display: none; }
+  .page-shell:has(.git-sheet) { margin: 0; min-height: auto; }
+
+  .git-sheet, .git-sheet[data-theme] {
+    --paper: white;
+    --surface: white;
+    --heading: #141619;
+    --body: #323943;
+    --green: #00624e;
+    --orange: #b43316;
+    --warn: #813e00;
+    --edge: #ccc;
+    color-scheme: light;
+    min-height: auto;
+
+    .git-map, .back-link, .sheet-toolbar, .topics, .topic-picker, .group-actions, .group-count, .symbol,
+    .git-icon, .command-actions, .command-detail, .search-summary button, .guide button, .guide-note,
+    .progress-row, .example input, .back-top, .sheet-toast, dialog, footer { display: none; }
+
+    .print-only { display: inline; }
+    .article-header { display: block; padding: 0 0 5pt; min-height: 0; border-bottom: 1.5pt solid; }
+    .article-header h1 { font-size: 17pt; }
+    .sheet-body { width: 100%; min-height: auto; display: block; padding-top: 8pt; }
+    .sheet-card { display: block; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+    .command-list { columns: 2; column-gap: 18pt; }
+    .command-group { break-inside: avoid; padding-bottom: 10pt; }
+    .command-group + .command-group { margin-top: 0; }
+    .group-heading { min-height: auto; padding-bottom: 2pt; border-bottom: 1pt solid var(--orange); margin-bottom: 2pt; }
+    .group-heading h2 { font-size: 12pt; }
+    .command { display: block; padding: 0; }
+    .command-row { break-inside: avoid; }
+    .command-main, [data-compact=true] .command-main {
+      display: block;
+      min-height: 0;
+      padding: 2.7pt 0;
+      line-height: 1.22;
+
+      code { display: block; min-height: auto; font-size: 8.4pt; margin: 0 0 1pt; }
+      .description { display: block; font-size: 8.3pt; line-height: 1.22; }
+      .flag { display: inline; font-weight: 700; margin: 0; }
+    }
+    .guide h2 { font-size: 15pt; }
+    .guide h3 { font-size: 12pt; }
+    .guide p, .warning, .outcome { font-size: 10pt; }
+    .workflow-step { padding: 8pt 0; break-inside: avoid; }
+    .example { display: block; margin: 5pt 0 0; }
+    .example code { font-size: 9pt; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .undo-recipe, .outcome { padding: 0; }
+  }
+}

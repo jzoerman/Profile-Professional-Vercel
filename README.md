@@ -23,6 +23,10 @@ The optional `description` on `/home/contact` appears between the heading and bu
 
 The Leaf++ `/tools` document manages the sidebar entry, Tools index, tool titles and summaries, and Randomizer examples. Its bundled copy is `content/Pages/tools.json`. Order and activation apply to the catalog, sidebar link, cards, and examples. Inactive tools return 404 at their existing URLs. Tool routes, controls, privacy notices, and browser-side processing are implemented in the app.
 
+The Git Cheat Sheet at `/tools/git-cheat-sheet` includes the command reference, workflows, and undo guide from `Git-Cheat-Sheet.html`. Its data lives in [reference.mjs](app/tools/git-cheat-sheet/reference.mjs). Commands are never executed. Favorites and display preferences use browser storage, while edited examples and checklist progress last until reload.
+
+For the original five-tool Leaf++ catalog, the app adds just the bundled `git-cheat-sheet` entry and preserves the other live entries. The Tools index and Git page report `static-fallback` while using this entry. To manage it in Leaf++, append the matching child from `content/Pages/tools.json` to the current `/tools` document. Set its `isActive` to `false` to hide it. Empty and inactive catalogs stay empty or inactive.
+
 Article HTML is trusted publisher content, as in the original Razor application. Only allow trusted editors to publish it.
 
 ## Vercel

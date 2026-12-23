@@ -56,12 +56,41 @@ test('Tools respects remote order and activation and falls back from malformed c
  const catalog=structuredClone(toolsFixture);
  catalog.children.find(tool=>tool.id==='randomizer').isActive=false;
  catalog.children.find(tool=>tool.id==='json-formatter').sortKey=0;
+ const git=catalog.children.find(tool=>tool.id==='git-cheat-sheet');
+ git.sortKey=25;
  globalThis.fetch=async()=>Response.json(catalog);
  assert.deepEqual(visibleTools(await getTools()).map(tool=>tool.id),
-  ['json-formatter','random-number','password-generator','timestamp-converter']);
+  ['json-formatter','random-number','git-cheat-sheet','password-generator','timestamp-converter']);
+ git.isActive=false;
+ assert.equal(visibleTools(await getTools()).some(tool=>tool.id==='git-cheat-sheet'),false);
  catalog.isActive=false;
  assert.deepEqual(visibleTools(await getTools()),[]);
  catalog.isActive=true;
  catalog.children[0].examples.children[0].count=999;
  assert.deepEqual(await getTools(),toolsFixture);
+});
+
+test('Git entry supplements only the original Tools catalog and respects remote edits', async () => {
+  const catalog = structuredClone(toolsFixture);
+  const git = catalog.children.find(tool => tool.id === 'git-cheat-sheet');
+  catalog.children = catalog.children.filter(tool => tool !== git);
+  catalog.children[0].examples.children[0].entries = 'Edited in Leaf++';
+  catalog.children[1].isActive = false;
+  globalThis.fetch = async url => Response.json(String(url).endsWith('shared/sidebar')
+    ? { id: 'sidebar', brand: {}, navigation: { children: [] } } : catalog);
+
+  assert.deepEqual((await getTools()).children, [...catalog.children, git]);
+  assert.equal(await leafStatus('tools'), 'static-fallback');
+  assert.equal(await leafStatus('tools', git.id), 'static-fallback');
+  assert.equal(await leafStatus('tools', 'randomizer'), 'Leaf++');
+
+  catalog.children.push({ ...git, title: 'Remote Git', sortKey: 1 });
+  const visible = visibleTools(await getTools());
+  assert.equal(visible[0].title, 'Remote Git');
+  assert.equal(visible.filter(tool => tool.id === git.id).length, 1);
+  assert.equal(await leafStatus('tools', git.id), 'Leaf++');
+
+  catalog.children = [];
+  assert.deepEqual(visibleTools(await getTools()), []);
+  assert.equal(await leafStatus('tools'), 'Leaf++');
 });
