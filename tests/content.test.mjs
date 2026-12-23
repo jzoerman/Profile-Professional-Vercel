@@ -13,7 +13,11 @@ test('bundled home and nested content preserve section contract',async()=>{
  assert.equal(sections.length,9);
  assert.equal(sections[0].id,'overview');
  assert.equal(ordered(sections.find(x=>x.id==='skills').children)[0].children.length,4);
- assert.equal((await document('home','Pages/home.json','home')).pageTitle,'Senior Software Engineer');
+ assert.equal((await document('home','Pages/home.json','home')).pageTitle,'Jeremy Zoerman | Lead Software Engineer · Workflow Systems');
+ const contact=sections.find(x=>x.id==='contact');
+ assert.equal(contact.heading,'New spin on an old problem');
+ assert.ok(contact.description.trim());
+ assert.equal(contact.link.url,'https://leaf-plus-plus.com/');
 });
 test('article bodies, inactive and missing articles, and unsafe slugs',async()=>{
  assert.ok((await articleBySlug('thoughts-on-ai-in-software-engineering')).bodyHtml.includes('<p>'));

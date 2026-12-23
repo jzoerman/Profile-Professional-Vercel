@@ -1,10 +1,11 @@
 {
         "id": "contact",
         "eyebrow": "Explore My Work",
-        "heading": "See how I approach everyday workflow problems.",
+        "heading": "New spin on an old problem",
+        "description": "I built Leaf++ so I could change a sentence like this one without redeploying the site. It turns the JSON my app already uses into an editing form",
         "link": {
-          "label": "Explore Professo",
-          "url": "https://professo.io",
+          "label": "Explore Leaf++ Beta",
+          "url": "https://leaf-plus-plus.com/",
           "sortKey": 10,
           "isActive": true
         },

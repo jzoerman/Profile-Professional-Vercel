@@ -19,6 +19,8 @@ Content requests run on the server without caching, so CMS edits appear on refre
 
 Bundled snapshots live in `content/`. Individual failed section requests fall back independently. Article failures use bundled JSON and HTML, while a successful empty collection stays empty and remote missing/inactive articles return 404. Related article failures preserve a loaded remote body. Active siblings render by ascending `sortKey`; inactive parents hide descendants. Missing legacy `isActive` flags default to true, matching the source application. The root `/home` controls the browser title, with `Senior Software Engineer` as fallback.
 
+The optional `description` on `/home/contact` appears between the heading and button. Clear it to hide the paragraph. If the field is missing, compare the current document with `leafplus-contact.import.json` before importing it into `JeremyZoerman.dev`. Use **Import / export project** with **Overwrite existing paths** and verify the preview shows only one overwrite. Once the field exists, edit it directly in Leaf++.
+
 The Leaf++ `/tools` document manages the sidebar entry, Tools index, tool titles and summaries, and Randomizer examples. Its bundled copy is `content/Pages/tools.json`. Order and activation apply to the catalog, sidebar link, cards, and examples. Inactive tools return 404 at their existing URLs. Tool routes, controls, privacy notices, and browser-side processing are implemented in the app.
 
 Article HTML is trusted publisher content, as in the original Razor application. Only allow trusted editors to publish it.

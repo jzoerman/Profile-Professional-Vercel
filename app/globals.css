@@ -616,6 +616,14 @@ blockquote {
   color: var(--teal);
 }
 
+.contact-description {
+  max-width: 64ch;
+  margin: 0;
+  color: rgba(238, 253, 249, 0.82);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
 .primary-action {
   display: inline-grid;
   width: fit-content;

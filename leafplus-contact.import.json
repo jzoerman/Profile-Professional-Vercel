@@ -1,0 +1,25 @@
+{
+  "format": "leafplus-project",
+  "formatVersion": 1,
+  "sourceProject": "JeremyZoerman.dev",
+  "exportedAt": "2026-12-23T16:36:19.980Z",
+  "documents": [
+    {
+      "path": "/home/contact",
+      "data": {
+        "id": "contact",
+        "eyebrow": "Explore My Work",
+        "heading": "New spin on an old problem",
+        "description": "I built Leaf++ so I could change a sentence like this one without redeploying the site. It turns the JSON my app already uses into an editing form.",
+        "link": {
+          "label": "Explore Leaf++ Beta",
+          "url": "https://leaf-plus-plus.com/",
+          "sortKey": 10,
+          "isActive": true
+        },
+        "sortKey": 90,
+        "isActive": true
+      }
+    }
+  ]
+}

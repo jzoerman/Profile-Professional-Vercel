@@ -15,7 +15,16 @@ export function HomeSection({content:s}) {
     case 'skills': return <section className="section" id="skills"><p className="eyebrow">{s.eyebrow}</p><div className="skills-layout"><div><h2>{s.heading}</h2><p>{s.description}</p></div><div className="skill-groups">{items.map((x,i)=><div key={i}><h3>{x.heading}</h3><div className="chips">{ordered(x.children).map((c,j)=><span key={j}>{c.text}</span>)}</div></div>)}</div></div></section>;
     case 'experience': return <section className="section two-column" id="experience"><div>{heading}</div><div className="timeline">{items.map((x,i)=><div className="timeline-item" key={i}><span className="timeline-dot"/><h3>{x.heading}</h3><p>{x.text}</p></div>)}</div></section>;
     case 'philosophy': return <section className="section quote-section"><p className="eyebrow">{s.eyebrow}</p><div className="quotes">{items.map((x,i)=><blockquote key={i}>{x.text}</blockquote>)}</div></section>;
-    case 'contact': return <section className="section contact-section" id="contact">{heading}<TextLink item={s.link} className="primary-action"/></section>;
+    case 'contact': {
+      const description = typeof s.description === 'string' ? s.description.trim() : '';
+      return (
+        <section className="section contact-section" id="contact">
+          {heading}
+          {description && <p className="contact-description">{description}</p>}
+          <TextLink item={s.link} className="primary-action"/>
+        </section>
+      );
+    }
     default: return null;
   }
 }
