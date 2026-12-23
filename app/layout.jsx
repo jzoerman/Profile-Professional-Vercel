@@ -11,5 +11,20 @@ export default async function RootLayout({ children }) {
     getTools(),
   ]);
   const toolsLink = active(tools) ? { ...tools.navigation, id: 'tools', url: '/tools' } : null;
-  return <html lang="en"><body><Sidebar content={sidebar} toolsLink={toolsLink}/>{children}</body></html>;
+  return (
+    <html lang="en">
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NTXRPQF3" />
+        <script>{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `}</script>
+      </head>
+      <body>
+        <Sidebar content={sidebar} toolsLink={toolsLink} />
+        {children}
+      </body>
+    </html>
+  );
 }
