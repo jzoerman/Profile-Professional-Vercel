@@ -30,11 +30,17 @@ const paths = {
   warn: 'M10.4 4a1.8 1.8 0 013.2 0l8.3 14.2q1.5 2.8-1.8 2.8H3.9q-3.3 0-1.8-2.8ZM12 9v5m0 3v.1',
   refresh: 'M3 4v6h6M3.5 10A9 9 0 1121 13a9 9 0 01-16 5',
   shield: 'M12 2l8 3v6q0 7-8 11-8-4-8-11V5ZM8 12l3 3 5-6',
+  broom: 'm14.5 9.5 7-7M13 8l3 3a3 3 0 0 1-1 5L10 21c-3.2-.3-6.3-2.5-8-5.5 3.5-.3 4-2.5 5.5-5.5L9 8a3 3 0 0 1 4 0ZM8 10l6 6m-4 0-3 3',
+  drive: 'M4 12h16q2 0 2 2v4q0 2-2 2H4q-2 0-2-2v-4q0-2 2-2ZM2 14 5 5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l3 9M6 16h.1M10 16h.1',
+  container: 'M12 2 3 7v10l9 5 9-5V7L12 2Zm0 20V12L3 7m9 5 9-5m-13.5-2.5 9 5',
+  pulse: 'M2 12h5l3-8 4 16 3-8h5',
+  database: 'M4 5a8 3 0 1 0 16 0a8 3 0 1 0-16 0v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0',
+  network: 'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6ZM12 8v4m-7 4v-4h14v4',
 };
 
 export default function Icon({ name }) {
   return (
-    <svg className="git-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg className="sheet-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d={paths[name]} />
     </svg>
   );

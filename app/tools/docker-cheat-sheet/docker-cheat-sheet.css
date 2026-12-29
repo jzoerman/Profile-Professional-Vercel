@@ -1,0 +1,199 @@
+.docker-sheet {
+  --blue: #075fd9;
+  --paper: #f7f9fd;
+  --edge: #d9e1ed;
+  --green: #006f76;
+  --cloud: #e2ecfb;
+  --bird: #6999cd;
+  --sea: #b6dcff;
+
+  &[data-theme='dark'] {
+    --blue: #76b9ff;
+    --paper: #0d1727;
+    --surface: #142239;
+    --edge: #31435e;
+    --soft: #192c47;
+    --green: #5bdace;
+    --cloud: #1b3354;
+    --bird: #7da8d8;
+    --sea: #1d599a;
+  }
+
+  .article-header { row-gap: 8px; padding-block: 25px; }
+  .sheet-meta { font-size: 14px; color: var(--secondary); }
+  .skip-commands {
+    position: fixed;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    padding: 8px 14px;
+    background: var(--surface);
+    color: var(--blue);
+  }
+  .skip-commands:not(:focus) { clip-path: inset(50%); }
+  .whale {
+    grid-area: 1 / 2 / 4;
+    width: min(100%, 430px);
+    place-self: center;
+    margin-block: -12px;
+  }
+
+  .sheet-toolbar .sheet-width { gap: 16px; }
+  .command-search { margin: 0; max-width: none; }
+  .sheet-toolbar .saved { margin-left: 0; min-height: 42px; }
+  .saved[aria-pressed=true] .sheet-icon { fill: currentColor; }
+  .topics {
+    a[aria-current] { color: var(--blue); background: var(--ice); }
+    dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 10px;
+      align-items: baseline;
+      margin: 0 10px 6px;
+      font-size: 13px;
+      color: var(--secondary);
+    }
+    dd { margin: 0; }
+  }
+
+  .command-list, .command-group { scroll-margin-top: calc(var(--toolbar-height) + 16px); }
+  .group-heading { margin-bottom: 6px; }
+  .section-intro {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin-bottom: 15px;
+    color: var(--secondary);
+    font-size: 14px;
+    line-height: 1.6;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex: none;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    a:hover { text-decoration: underline; }
+    .sheet-icon { width: 15px; height: 15px; }
+  }
+  .section-intro code, .description code, dt code {
+    color: var(--heading);
+    background: var(--soft);
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-size: .92em;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  .section-intro code, .description code { display: inline-block; max-width: 100%; }
+  .command-main {
+    .docker { color: var(--blue); }
+    .option { color: var(--green); white-space: nowrap; }
+    .argument { color: var(--violet); }
+  }
+  .search-summary .sheet-icon { width: 15px; height: 15px; }
+}
+
+@container (max-width: 940px) {
+  .docker-sheet {
+    .sheet-workspace { --toolbar-height: 117px; }
+    .sheet-toolbar .sheet-width {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-rows: auto;
+      gap: 9px;
+      padding-block: 9px;
+      min-height: auto;
+    }
+    .topic-picker { grid-column: 1 / -1; }
+    .article-header { padding-block: 20px; }
+  }
+}
+
+@container (max-width: 710px) {
+  .docker-sheet {
+    .article-header { grid-template-columns: minmax(0, 1fr) 32%; }
+    .sheet-meta { font-size: 12px; }
+    .section-intro { display: block; font-size: 13.5px; margin-bottom: 12px; }
+    .section-intro p { display: inline; }
+    .section-intro a { margin-left: 8px; vertical-align: middle; font-size: 12px; }
+    .sheet-toolbar .saved { padding-inline: 9px; }
+    .sheet-toolbar .saved span { display: none; }
+    .sheet-toolbar .sheet-width { column-gap: 5px; }
+  }
+}
+
+@container (max-width: 530px) {
+  .docker-sheet {
+    .article-header { grid-template-columns: minmax(0, 1fr) 27%; gap: 7px 0; }
+    .article-header h1 { font-size: clamp(21px, 6.1cqw, 31px); }
+    .sheet-meta { grid-column: 1 / -1; }
+    .whale { grid-row-end: 3; width: 114%; }
+    .command-search { padding-inline: 8px; gap: 6px; }
+    .command-search input::placeholder { font-size: 14px; }
+    .sheet-toolbar .saved { padding-inline: 7px; gap: 4px; }
+  }
+}
+
+@media screen and (scripting: none) {
+  .docker-sheet {
+    .sheet-workspace { --toolbar-height: 0px; }
+    .sheet-body { display: grid; }
+    .topics { display: block; }
+  }
+}
+
+@container (max-width: 940px) {
+  .docker-sheet .topics {
+    position: static;
+    max-height: none;
+
+    nav { display: flex; flex-wrap: wrap; }
+    nav h2 { width: 100%; }
+    nav a { width: auto; }
+    dl, & > h2 { display: none; }
+  }
+}
+
+@page docker-reference {
+  margin: 12mm;
+  @bottom-left { content: 'Check example names and review flagged commands.  •  docs.docker.com/reference/cli/docker/'; font: 8pt sans-serif; }
+  @bottom-right { content: counter(page) ' / ' counter(pages); font: 8pt sans-serif; }
+}
+
+@media print {
+  body:has(.docker-sheet) { page: docker-reference; }
+
+  .docker-sheet, .docker-sheet[data-theme] {
+    --paper: white;
+    --surface: white;
+    --soft: white;
+    --blue: #074ead;
+    --green: #005d60;
+    --violet: #5e3169;
+    --edge: #ccc;
+    --secondary: #384869;
+
+    .section-intro a, .sheet-meta, .skip-commands { display: none; }
+    .command-list { columns: auto; }
+    .command-group { break-inside: auto; }
+    .sheet-body[data-filtered=false] :is(#containers, #compose, #volumes) { break-before: page; }
+    .group-heading { border-bottom-color: var(--blue); break-after: avoid; }
+    .section-intro { display: block; font-size: 8.6pt; line-height: 1.25; margin: 3pt 0 4pt; break-after: avoid; }
+    .section-intro code, .description code { padding: 0; }
+    .command-main, [data-compact=true] .command-main {
+      display: grid;
+      grid-template-columns: 45% 1fr;
+      gap: 10pt;
+      padding: 3.6pt 0;
+      > code { margin: 0; }
+    }
+    .flag .print-only { display: none; }
+    .flag::before { content: 'Caution. '; }
+  }
+}

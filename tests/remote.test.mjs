@@ -60,7 +60,7 @@ test('Tools respects remote order and activation and falls back from malformed c
  git.sortKey=25;
  globalThis.fetch=async()=>Response.json(catalog);
  assert.deepEqual(visibleTools(await getTools()).map(tool=>tool.id),
-  ['json-formatter','random-number','git-cheat-sheet','password-generator','timestamp-converter']);
+  ['json-formatter','docker-cheat-sheet','random-number','git-cheat-sheet','password-generator','timestamp-converter']);
  git.isActive=false;
  assert.equal(visibleTools(await getTools()).some(tool=>tool.id==='git-cheat-sheet'),false);
  catalog.isActive=false;
@@ -70,25 +70,54 @@ test('Tools respects remote order and activation and falls back from malformed c
  assert.deepEqual(await getTools(),toolsFixture);
 });
 
-test('Git entry supplements only the original Tools catalog and respects remote edits', async () => {
+test('original Tools catalog gains both sheets without replacing live content', async () => {
   const catalog = structuredClone(toolsFixture);
   const git = catalog.children.find(tool => tool.id === 'git-cheat-sheet');
-  catalog.children = catalog.children.filter(tool => tool !== git);
+  const docker = catalog.children.find(tool => tool.id === 'docker-cheat-sheet');
+  catalog.children = catalog.children.filter(tool => tool !== git && tool !== docker);
   catalog.children[0].examples.children[0].entries = 'Edited in Leaf++';
   catalog.children[1].isActive = false;
   globalThis.fetch = async url => Response.json(String(url).endsWith('shared/sidebar')
     ? { id: 'sidebar', brand: {}, navigation: { children: [] } } : catalog);
 
-  assert.deepEqual((await getTools()).children, [...catalog.children, git]);
+  assert.deepEqual((await getTools()).children, [...catalog.children, git, docker]);
   assert.equal(await leafStatus('tools'), 'static-fallback');
   assert.equal(await leafStatus('tools', git.id), 'static-fallback');
+  assert.equal(await leafStatus('tools', docker.id), 'static-fallback');
   assert.equal(await leafStatus('tools', 'randomizer'), 'Leaf++');
 
   catalog.children.push({ ...git, title: 'Remote Git', sortKey: 1 });
   const visible = visibleTools(await getTools());
   assert.equal(visible[0].title, 'Remote Git');
   assert.equal(visible.filter(tool => tool.id === git.id).length, 1);
+  assert.equal(visible.filter(tool => tool.id === docker.id).length, 1);
   assert.equal(await leafStatus('tools', git.id), 'Leaf++');
+  assert.equal(await leafStatus('tools', docker.id), 'static-fallback');
+
+  catalog.children.push({ ...docker, title: 'Remote Docker', isActive: false });
+  assert.equal(visibleTools(await getTools()).some(tool => tool.id === docker.id), false);
+  assert.equal(await leafStatus('tools'), 'Leaf++');
+  assert.equal(await leafStatus('tools', docker.id), 'Leaf++');
+
+  catalog.children = catalog.children.filter(tool => tool.id !== git.id);
+  assert.deepEqual((await getTools()).children, [...catalog.children, git]);
+  assert.equal(await leafStatus('tools', git.id), 'static-fallback');
+  assert.equal(await leafStatus('tools', docker.id), 'Leaf++');
+});
+
+test('inactive, customized, partial and empty Tools catalogs stay authoritative', async () => {
+  const catalog = structuredClone(toolsFixture);
+  catalog.children = catalog.children.filter(tool => !tool.id.endsWith('-cheat-sheet'));
+  globalThis.fetch = async url => Response.json(String(url).endsWith('shared/sidebar')
+    ? { id: 'sidebar', brand: {}, navigation: { children: [] } } : catalog);
+
+  catalog.isActive = false;
+  assert.deepEqual(await getTools(), catalog);
+  catalog.isActive = true;
+  catalog.children.push({ ...catalog.children[0], id: 'future-tool' });
+  assert.deepEqual(await getTools(), catalog);
+  catalog.children = catalog.children.slice(0, 4);
+  assert.deepEqual(await getTools(), catalog);
 
   catalog.children = [];
   assert.deepEqual(visibleTools(await getTools()), []);

@@ -1,5 +1,6 @@
 import { ToolHeader, toolMetadata } from '../_components/tool-page';
 import GitCheatSheet from './git-cheat-sheet';
+import '../_components/cheat-sheet/cheat-sheet.css';
 import './git-cheat-sheet.css';
 
 export function generateMetadata() {

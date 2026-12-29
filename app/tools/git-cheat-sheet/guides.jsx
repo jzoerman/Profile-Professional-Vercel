@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { commands, example } from './commands.mjs';
-import { Example, Warning } from './examples';
-import Icon from './sheet-icon';
+import { Example, Warning } from '../_components/cheat-sheet/examples';
+import Icon from '../_components/cheat-sheet/sheet-icon';
 import { undoCases, workflows } from './reference.mjs';
 
 export function Workflow({ index, completed, setCompleted }) {

@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { commands } from './commands.mjs';
-import Icon from './sheet-icon';
+import Icon from '../_components/cheat-sheet/sheet-icon';
 import { topics, undoCases, workflows } from './reference.mjs';
 
 export default function TopicPicker({ mode, selected, onSelect, favoriteCount }) {

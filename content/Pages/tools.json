@@ -83,6 +83,13 @@
       "id": "git-cheat-sheet",
       "title": "Git Cheat Sheet",
       "summary": "Search Git commands, copy editable examples, and follow step-by-step workflows and undo guides."
+    },
+    {
+      "sortKey": 9,
+      "isActive": true,
+      "id": "docker-cheat-sheet",
+      "title": "Docker Cheat Sheet",
+      "summary": "Find, save, and copy Docker commands for cleanup, builds, containers, Compose, and debugging."
     }
   ]
 }

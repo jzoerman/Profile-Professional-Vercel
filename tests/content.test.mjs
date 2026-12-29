@@ -27,12 +27,13 @@ test('article bodies, inactive and missing articles, and unsafe slugs',async()=>
  assert.equal((await articles()).length,3);
 });
 
-test('bundled Tools includes the Git reference in configured order', async () => {
+test('bundled Tools includes both cheat sheets once in configured order', async () => {
   const catalog = await getTools();
   const tools = visibleTools(catalog);
-  const git = tools.filter(tool => tool.id === 'git-cheat-sheet');
-  assert.equal(git.length, 1);
-  assert.equal(git[0].title, 'Git Cheat Sheet');
+  assert.deepEqual(tools.filter(tool => tool.id.endsWith('-cheat-sheet')).map(tool => [tool.id, tool.title]), [
+    ['git-cheat-sheet', 'Git Cheat Sheet'],
+    ['docker-cheat-sheet', 'Docker Cheat Sheet'],
+  ]);
   const keys = tools.map(tool => tool.sortKey);
   assert.deepEqual(keys, [...keys].sort((a, b) => a - b));
   assert.deepEqual(visibleTools({ ...catalog, isActive: false }), []);
